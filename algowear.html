@@ -1,0 +1,3305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoWear - Mode Locale & Éco-responsable</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2c;
+            --accent: #d4a574;
+            --bg-light: #faf8f5;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --border: #e0ddd8;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 2px solid var(--primary);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(45, 80, 22, 0.08);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🌿";
+            font-size: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 15px;
+            border-radius: 25px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* SUB HEADER */
+        .sub-header {
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            padding: 12px 30px;
+            z-index: 999;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sub-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .sub-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            background: #ff4444;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 11px;
+            margin-left: 5px;
+            font-weight: 600;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            margin-top: 150px;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* SEARCH PAGE */
+        .search-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr 320px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .filter-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .filter-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .filter-group {
+            margin-bottom: 18px;
+        }
+
+        .filter-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .filter-input, .filter-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: var(--bg-light);
+        }
+
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .price-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* PHOTO ZONE */
+        .photo-zone {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 2px dashed var(--primary);
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .photo-zone:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 6px 30px rgba(45, 80, 22, 0.15);
+        }
+
+        .photo-zone h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .photo-zone p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        #photoPreview {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+
+        #photoPreview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .upload-btn {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+        }
+
+        .search-btn {
+            margin-top: 25px;
+            padding: 16px 50px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(212, 165, 116, 0.5);
+        }
+
+        /* CATALOG */
+        .catalog-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .catalog-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(45, 80, 22, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--bg-light), #e8e3dc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            position: relative;
+        }
+
+        .eco-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .product-store {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .product-distance {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* WARDROBE */
+        .wardrobe-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .wardrobe-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .season-toggle {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .season-btn {
+            padding: 12px 30px;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .season-btn.active-season {
+            background: var(--primary);
+            color: white;
+        }
+
+        .wardrobe-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .clothing-panel {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .clothing-panel h4 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .clothing-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .clothing-item strong {
+            color: var(--text-dark);
+        }
+
+        .avatar-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .arrow-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow-btn:hover {
+            background: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        .clothing-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .avatar-svg {
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .change-outfit-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .big-arrow {
+            font-size: 32px;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .big-arrow:hover {
+            transform: scale(1.2);
+            color: var(--primary);
+        }
+
+        .outfit-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border-radius: 25px;
+            border: 2px solid var(--primary);
+        }
+
+        /* COMPARATOR */
+        .comparator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .compare-slot {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px dashed var(--border);
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .compare-slot:hover {
+            border-color: var(--primary);
+        }
+
+        .compare-slot h3 {
+            color: var(--text-gray);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* PROFILE */
+        .profile-section {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .profile-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-input-group {
+            margin-bottom: 15px;
+        }
+
+        .profile-input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .profile-input-group input,
+        .profile-input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            background: var(--bg-light);
+        }
+
+        .save-btn {
+            padding: 14px 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .save-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .favorites-grid,
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .favorite-item,
+        .history-item {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .favorite-item:hover,
+        .history-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .notifications-list {
+            list-style: none;
+        }
+
+        .notification-item {
+            padding: 15px;
+            background: var(--bg-light);
+            border-left: 4px solid var(--accent);
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .notification-item.unread {
+            border-left-color: var(--primary);
+            background: #f0f8e8;
+        }
+
+        /* MAP */
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            min-height: 500px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+
+        /* PRODUCT DETAIL MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            margin: 50px auto;
+            max-height: none;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--text-dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .modal-product-image {
+            width: 100%;
+            height: 400px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+        }
+
+        .modal-product-details h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .modal-product-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .product-detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        .reserve-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reserve-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .map-btn {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .map-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .search-layout,
+            .wardrobe-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-panel {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 12px 15px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .page {
+                margin-top: 180px;
+                padding: 20px 15px;
+            }
+
+            .sub-header {
+                top: 65px;
+                padding: 10px 15px;
+            }
+
+            .modal-product-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-content">
+        <div class="logo">AlgoWear</div>
+        <nav>
+            <button class="nav-btn active" onclick="showPage('search')">Recherche</button>
+            <button class="nav-btn" onclick="showPage('catalog')">Catalogue</button>
+            <button class="nav-btn" onclick="showPage('wardrobe')">Essayage</button>
+            <button class="nav-btn" onclick="showPage('compare')">Comparateur</button>
+            <button class="nav-btn" onclick="showPage('profile')">Profil</button>
+        </nav>
+    </div>
+</header>
+
+<!-- SUB HEADER -->
+<div class="sub-header">
+    <button class="sub-btn" onclick="showPage('map')">🗺️ Carte des magasins</button>
+    <button class="sub-btn" onclick="showFavorites()">❤️ Favoris</button>
+    <button class="sub-btn" onclick="showHistory()">🕒 Historique</button>
+    <button class="sub-btn" onclick="showNotifications()">🔔 Notifications <span class="notification-badge">3</span></button>
+</div>
+
+<!-- PAGE: RECHERCHE -->
+<div id="search" class="page active">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--primary); text-align: center; margin-bottom: 30px;">
+        🔍 Recherche Éco-Responsable
+    </h2>
+
+    <!-- MAIN SEARCH AREA -->
+    <div style="display: grid; grid-template-columns: 280px 1fr 280px; gap: 25px; margin-bottom: 30px;">
+        
+        <!-- LEFT: PHOTO UPLOAD -->
+        <div style="grid-column: 1 / 2;">
+            <div class="photo-zone" style="min-height: 400px; padding: 30px;">
+                <h3 style="font-size: 20px; margin-bottom: 15px;">📸 Photo</h3>
+                <p style="font-size: 14px;">Ajoutez votre photo pour visualiser</p>
+                <input type="file" id="photoInput" style="display: none;" accept="image/*" onchange="previewPhoto(event)">
+                <button class="upload-btn" style="margin-top: 20px; padding: 12px 25px; font-size: 14px;" onclick="document.getElementById('photoInput').click()">
+                    Choisir une photo
+                </button>
+                <div id="photoPreview"></div>
+            </div>
+        </div>
+
+        <!-- CENTER: MAIN INFO & SEARCH -->
+        <div style="grid-column: 2 / 3;">
+            <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary); margin-bottom: 20px;">
+                    Informations principales
+                </h3>
+
+                <div style="display: grid; gap: 20px;">
+                    <div class="filter-group">
+                        <label class="filter-label">💰 Budget</label>
+                        <div class="price-inputs">
+                            <input type="number" class="filter-input" placeholder="Min (€)" value="0">
+                            <input type="number" class="filter-input" placeholder="Max (€)" value="100">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">👕 Type de vêtement</label>
+                        <select class="filter-select" id="clothingTypeFilter">
+                            <option value="haut">Haut</option>
+                            <option value="bas">Bas</option>
+                            <option value="robe">Robe</option>
+                            <option value="manteau">Manteau/Veste</option>
+                            <option value="ensemble">Ensemble</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">📏 Taille du vêtement</label>
+                        <select class="filter-select">
+                            <option>Toutes les tailles</option>
+                            <option>XS</option>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                            <option>XXL</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">🎨 Couleur</label>
+                        <select class="filter-select">
+                            <option>Toutes les couleurs</option>
+                            <option>Blanc</option>
+                            <option>Noir</option>
+                            <option>Bleu</option>
+                            <option>Rouge</option>
+                            <option>Vert</option>
+                            <option>Jaune</option>
+                            <option>Rose</option>
+                            <option>Gris</option>
+                            <option>Marron</option>
+                            <option>Violet</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">☀️ Saison</label>
+                        <select class="filter-select">
+                            <option>Toutes saisons</option>
+                            <option>Été</option>
+                            <option>Hiver</option>
+                            <option>Printemps</option>
+                            <option>Automne</option>
+                            <option>Mi-saison</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">🧵 Matière</label>
+                        <select class="filter-select">
+                            <option>Toutes matières</option>
+                            <option>Coton Bio</option>
+                            <option>Lin</option>
+                            <option>Laine</option>
+                            <option>Chanvre</option>
+                            <option>Tencel</option>
+                            <option>Polyester recyclé</option>
+                            <option>Soie</option>
+                            <option>Bambou</option>
+                        </select>
+                    </div>
+
+                    <button class="search-btn" onclick="searchProducts()">🔍 Rechercher des vêtements éco</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: PROFILE SEARCH -->
+        <div style="grid-column: 3 / 4;">
+            <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 2px solid var(--accent); min-height: 400px;">
+                <h3 style="font-size: 18px; color: var(--accent); margin-bottom: 20px;">
+                    👤 Recherche par profil
+                </h3>
+                
+                <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 15px;">
+                    Sélectionnez un profil existant pour appliquer ses préférences à la recherche
+                </p>
+
+                <select id="searchProfileSelectMain" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 15px;">
+                    <option value="">Sans profil</option>
+                </select>
+
+                <button onclick="applyProfileToSearch()" style="width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; margin-bottom: 20px;">
+                    ✓ Appliquer ce profil
+                </button>
+
+                <div style="background: var(--bg-light); padding: 15px; border-radius: 8px; font-size: 12px; color: var(--text-gray);">
+                    <strong style="color: var(--primary); display: block; margin-bottom: 8px;">💡 Astuce</strong>
+                    Créez des profils pour chaque membre de la famille dans la section "Profil"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADVANCED FILTERS (COLLAPSIBLE) -->
+    <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 30px;">
+        <button onclick="toggleAdvancedFilters()" style="width: 100%; padding: 15px; background: var(--bg-light); border: 2px solid var(--primary); border-radius: 12px; font-weight: 600; color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>🎯 Filtres avancés</span>
+            <span id="advancedFiltersIcon">▼</span>
+        </button>
+
+        <div id="advancedFiltersContent" style="display: none; margin-top: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="filter-group">
+                    <label class="filter-label">📐 Mensurations</label>
+                    <input type="text" class="filter-input" placeholder="Ex: 85-65-90">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">📍 Distance max (km)</label>
+                    <input type="number" class="filter-input" placeholder="Ex: 10" value="10">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🌍 Provenance</label>
+                    <select class="filter-select">
+                        <option>Toutes provenances</option>
+                        <option>France</option>
+                        <option>Europe</option>
+                        <option>Local uniquement</option>
+                        <option>Région</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">👤 Genre</label>
+                    <select class="filter-select">
+                        <option>Tous genres</option>
+                        <option>Homme</option>
+                        <option>Femme</option>
+                        <option>Enfant</option>
+                        <option>Unisexe</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🎯 Occasion</label>
+                    <select class="filter-select">
+                        <option>Toutes occasions</option>
+                        <option>Quotidien</option>
+                        <option>Sport</option>
+                        <option>Soirée</option>
+                        <option>Travail</option>
+                        <option>Cérémonie</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🏪 Magasin ciblé</label>
+                    <input type="text" class="filter-input" placeholder="Nom du magasin (optionnel)">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🏷️ Marque</label>
+                    <input type="text" class="filter-input" placeholder="Ex: Marque locale">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">✨ Style</label>
+                    <select class="filter-select">
+                        <option>Tous les styles</option>
+                        <option>Casual</option>
+                        <option>Sport</option>
+                        <option>Élégant</option>
+                        <option>Streetwear</option>
+                        <option>Vintage</option>
+                        <option>Bohème</option>
+                        <option>Classique</option>
+                        <option>Moderne</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🎭 Motif</label>
+                    <select class="filter-select">
+                        <option>Tous motifs</option>
+                        <option>Uni</option>
+                        <option>Rayé</option>
+                        <option>À pois</option>
+                        <option>Floral</option>
+                        <option>Géométrique</option>
+                        <option>Animal</option>
+                        <option>Abstrait</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🎪 Licence / Personnage</label>
+                    <input type="text" class="filter-input" placeholder="Ex: Disney, Marvel...">
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">✅ Certification textile</label>
+                    <select class="filter-select">
+                        <option>Toutes certifications</option>
+                        <option>GOTS (Bio)</option>
+                        <option>Oeko-Tex</option>
+                        <option>Fair Trade</option>
+                        <option>PETA Approved</option>
+                        <option>EU Ecolabel</option>
+                        <option>Cradle to Cradle</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">🏭 Type d'entreprise</label>
+                    <select class="filter-select">
+                        <option>Toutes entreprises</option>
+                        <option>Artisan</option>
+                        <option>TPE (Très Petite)</option>
+                        <option>PME (Petite/Moyenne)</option>
+                        <option>Coopérative</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">♻️ Durabilité</label>
+                    <select class="filter-select">
+                        <option>Tous niveaux</option>
+                        <option>Excellent</option>
+                        <option>Bon</option>
+                        <option>Moyen</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">📦 Disponibilité</label>
+                    <select class="filter-select">
+                        <option>Tous produits</option>
+                        <option>En stock</option>
+                        <option>Sur commande</option>
+                        <option>Disponible sous 48h</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESERVATION SECTION -->
+    <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 2px solid var(--accent);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--primary); margin-bottom: 20px; text-align: center;">
+            📦 Système de Réservation
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 15px;">🏪</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">1. Trouvez votre produit</h4>
+                <p style="color: var(--text-gray); font-size: 14px;">Utilisez nos filtres pour trouver le vêtement parfait dans les PME locales</p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">2. Contactez le magasin</h4>
+                <p style="color: var(--text-gray); font-size: 14px;">Les coordonnées du magasin sont affichées sur la fiche produit</p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 15px;">✅</div>
+                <h4 style="color: var(--primary); margin-bottom: 10px;">3. Récupérez en magasin</h4>
+                <p style="color: var(--text-gray); font-size: 14px;">Paiement sur place uniquement pour soutenir le commerce local</p>
+            </div>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #f0f8e8, #e8f5e9); padding: 20px; border-radius: 12px; margin-top: 20px; border-left: 4px solid var(--primary);">
+            <strong style="color: var(--primary); display: block; margin-bottom: 10px;">🌱 Notre engagement éco-responsable</strong>
+            <p style="color: var(--text-dark); font-size: 14px; line-height: 1.6;">
+                Pas de paiement en ligne = Pas de livraison = Réduction de l'empreinte carbone<br>
+                Rencontrez directement les artisans et commerçants locaux qui fabriquent vos vêtements !
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 1200px) {
+    #search > div:first-of-type {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+<!-- PAGE: CATALOGUE -->
+<div id="catalog" class="page">
+    <div class="catalog-header">
+        <h2>Notre Catalogue Éco-responsable</h2>
+        <p style="color: var(--text-gray); font-size: 16px;">Produits issus de petites et moyennes entreprises locales</p>
+    </div>
+
+    <!-- SORTING OPTIONS -->
+    <div style="background: white; border-radius: 15px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: center; justify-content: center;">
+            <label style="font-weight: 600; color: var(--primary);">📊 Trier par :</label>
+            
+            <select onchange="sortProducts(this.value)" style="padding: 10px 20px; border: 2px solid var(--primary); border-radius: 25px; background: white; font-weight: 600; cursor: pointer;">
+                <option value="default">Par défaut</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="distance-asc">Distance (proche → loin)</option>
+                <option value="distance-desc">Distance (loin → proche)</option>
+                <option value="name-asc">Nom (A → Z)</option>
+                <option value="name-desc">Nom (Z → A)</option>
+                <option value="eco">Plus éco-responsable</option>
+                <option value="new">Nouveautés</option>
+            </select>
+
+            <button onclick="toggleFilters()" style="padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+                🎯 Filtrer les résultats
+            </button>
+        </div>
+    </div>
+
+    <!-- FILTERS PANEL (HIDDEN BY DEFAULT) -->
+    <div id="catalogFilters" style="display: none; background: white; border-radius: 15px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary);">Prix max</label>
+                <input type="number" placeholder="€" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;">
+            </div>
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary);">Distance max (km)</label>
+                <input type="number" placeholder="km" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;">
+            </div>
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary);">Type</label>
+                <select style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;">
+                    <option>Tous</option>
+                    <option>Haut</option>
+                    <option>Bas</option>
+                    <option>Accessoires</option>
+                </select>
+            </div>
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary);">Matière</label>
+                <select style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;">
+                    <option>Toutes</option>
+                    <option>Coton Bio</option>
+                    <option>Lin</option>
+                    <option>Laine</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        <div class="product-card" data-price="29.90" data-distance="2" data-name="T-shirt Bio Blanc">
+            <button onclick="event.stopPropagation(); quickAddToComparison(1)" style="position: absolute; top: 10px; right: 10px; background: rgba(245, 158, 11, 0.95); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">⚖️</button>
+            <div class="product-image" onclick="showProductDetail(1)" style="cursor: pointer;">
+                👕
+            </div>
+            <div class="product-info" onclick="showProductDetail(1)" style="cursor: pointer;">
+                <div class="product-price">29.90€</div>
+                <div class="product-name">T-shirt Bio Blanc</div>
+                <div class="product-store">La Boutique Locale</div>
+                <div class="product-distance">📍 2 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" data-price="45.00" data-distance="5" data-name="Jean Recyclé Bleu">
+            <button onclick="event.stopPropagation(); quickAddToComparison(2)" style="position: absolute; top: 10px; right: 10px; background: rgba(245, 158, 11, 0.95); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">⚖️</button>
+            <div class="product-image" onclick="showProductDetail(2)" style="cursor: pointer;">
+                👖
+            </div>
+            <div class="product-info" onclick="showProductDetail(2)" style="cursor: pointer;">
+                <div class="product-price">45.00€</div>
+                <div class="product-name">Jean Recyclé Bleu</div>
+                <div class="product-store">Mode Éthique</div>
+                <div class="product-distance">📍 5 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" data-price="55.00" data-distance="3" data-name="Robe Lin Naturel">
+            <button onclick="event.stopPropagation(); quickAddToComparison(3)" style="position: absolute; top: 10px; right: 10px; background: rgba(245, 158, 11, 0.95); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">⚖️</button>
+            <div class="product-image" onclick="showProductDetail(3)" style="cursor: pointer;">
+                👗
+            </div>
+            <div class="product-info" onclick="showProductDetail(3)" style="cursor: pointer;">
+                <div class="product-price">55.00€</div>
+                <div class="product-name">Robe Lin Naturel</div>
+                <div class="product-store">Atelier Vert</div>
+                <div class="product-distance">📍 3 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="showProductDetail(4)" data-price="89.90" data-distance="4" data-name="Veste Coton Bio">
+            <div class="product-image">
+                🧥
+            </div>
+            <div class="product-info">
+                <div class="product-price">89.90€</div>
+                <div class="product-name">Veste Coton Bio</div>
+                <div class="product-store">Style Responsable</div>
+                <div class="product-distance">📍 4 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="showProductDetail(5)" data-price="65.00" data-distance="6" data-name="Baskets Recyclées">
+            <div class="product-image">
+                👟
+            </div>
+            <div class="product-info">
+                <div class="product-price">65.00€</div>
+                <div class="product-name">Baskets Recyclées</div>
+                <div class="product-store">Chaussures Vertes</div>
+                <div class="product-distance">📍 6 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="showProductDetail(6)" data-price="19.90" data-distance="2" data-name="Casquette Chanvre">
+            <div class="product-image">
+                🧢
+            </div>
+            <div class="product-info">
+                <div class="product-price">19.90€</div>
+                <div class="product-name">Casquette Chanvre</div>
+                <div class="product-store">Accessoires Bio</div>
+                <div class="product-distance">📍 2 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="showProductDetail(7)" data-price="42.00" data-distance="7" data-name="Chemise Lin">
+            <div class="product-image">
+                👔
+            </div>
+            <div class="product-info">
+                <div class="product-price">42.00€</div>
+                <div class="product-name">Chemise Lin</div>
+                <div class="product-store">Couture Locale</div>
+                <div class="product-distance">📍 7 km</div>
+            </div>
+        </div>
+
+        <div class="product-card" onclick="showProductDetail(8)" data-price="35.00" data-distance="1" data-name="Short Coton Éthique">
+            <div class="product-image">
+                🩳
+            </div>
+            <div class="product-info">
+                <div class="product-price">35.00€</div>
+                <div class="product-name">Short Coton Éthique</div>
+                <div class="product-store">Artisan Textile</div>
+                <div class="product-distance">📍 1 km</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: ESSAYAGE VIRTUEL -->
+<div id="wardrobe" class="page">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <label for="wardrobePhotoUpload" style="display: inline-block; padding: 12px 30px; background: var(--primary); color: white; border-radius: 25px; font-weight: 600; cursor: pointer;">
+            📸 Changer la photo d'arrière-plan
+        </label>
+        <input type="file" id="wardrobePhotoUpload" accept="image/*" style="display: none;">
+        <button onclick="removeWardrobeBackground()" style="margin-left: 10px; padding: 12px 30px; background: var(--text-gray); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+            🗑️ Enlever l'arrière-plan
+        </button>
+    </div>
+    <div id="wardrobeApp" style="min-height: 600px; border-radius: 15px; background-size: cover; background-position: center; background-repeat: no-repeat; transition: all 0.3s;"></div>
+</div>
+
+<!-- PAGE: COMPARATEUR -->
+<div id="compare" class="page">
+    <div class="catalog-header">
+        <h2>Comparateur de Produits</h2>
+        <p style="color: var(--text-gray); font-size: 16px;">Comparez jusqu'à 3 produits côte à côte</p>
+    </div>
+
+    <div class="comparator-grid">
+        <div class="compare-slot">
+            <h3>Sélectionnez un produit</h3>
+            <p style="color: var(--text-gray); font-size: 14px;">Cliquez sur un produit du catalogue pour l'ajouter ici</p>
+        </div>
+
+        <div class="compare-slot">
+            <h3>Sélectionnez un produit</h3>
+            <p style="color: var(--text-gray); font-size: 14px;">Cliquez sur un produit du catalogue pour l'ajouter ici</p>
+        </div>
+
+        <div class="compare-slot">
+            <h3>Sélectionnez un produit</h3>
+            <p style="color: var(--text-gray); font-size: 14px;">Cliquez sur un produit du catalogue pour l'ajouter ici</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: PROFIL -->
+<div id="profile" class="page">
+    <!-- PROFILE SELECTOR -->
+    <div class="profile-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3>👤 Mes Profils</h3>
+            <button onclick="showCreateProfileForm()" style="padding: 12px 25px; background: var(--primary); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+                ➕ Créer un nouveau profil
+            </button>
+        </div>
+
+        <!-- CREATE PROFILE FORM (HIDDEN BY DEFAULT) -->
+        <div id="createProfileForm" style="display: none; background: var(--bg-light); padding: 25px; border-radius: 15px; margin-bottom: 25px; border: 2px solid var(--accent);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin: 0;">✨ Créer un nouveau profil</h4>
+                <button onclick="hideCreateProfileForm()" style="background: transparent; border: none; font-size: 24px; cursor: pointer; color: var(--text-gray);">✕</button>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-input-group">
+                    <label>Nom du profil *</label>
+                    <input type="text" id="newProfileName" placeholder="Ex: Papa, Maman, Louis...">
+                </div>
+
+                <div class="profile-input-group">
+                    <label>Genre *</label>
+                    <select id="newProfileGender">
+                        <option>Homme</option>
+                        <option>Femme</option>
+                        <option>Non-binaire</option>
+                        <option>Enfant (garçon)</option>
+                        <option>Enfant (fille)</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+
+                <div class="profile-input-group">
+                    <label>Âge</label>
+                    <input type="number" id="newProfileAge" placeholder="Ex: 25">
+                </div>
+
+                <div class="profile-input-group">
+                    <label>Taille habituelle</label>
+                    <select id="newProfileSize">
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                    </select>
+                </div>
+
+                <div class="profile-input-group">
+                    <label>Style préféré</label>
+                    <select id="newProfileStyle">
+                        <option>Casual</option>
+                        <option>Sport</option>
+                        <option>Élégant</option>
+                        <option>Streetwear</option>
+                        <option>Vintage</option>
+                        <option>Bohème</option>
+                    </select>
+                </div>
+
+                <div class="profile-input-group">
+                    <label>Budget moyen (€)</label>
+                    <input type="number" id="newProfileBudget" placeholder="Ex: 50">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button onclick="saveNewProfile()" style="flex: 1; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+                    ✅ Créer le profil
+                </button>
+                <button onclick="hideCreateProfileForm()" style="flex: 1; padding: 14px; background: var(--text-gray); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+                    ❌ Annuler
+                </button>
+            </div>
+        </div>
+
+        <div id="profilesList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <!-- Profile cards will be inserted here -->
+        </div>
+
+        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; border: 2px solid var(--primary);">
+            <h4 style="color: var(--primary); margin-bottom: 15px;">🔍 Rechercher par profil</h4>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                <select id="searchProfileSelect" style="flex: 1; min-width: 200px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;">
+                    <option value="">Sélectionner un profil pour la recherche</option>
+                </select>
+                <button onclick="searchByProfile()" style="padding: 12px 30px; background: var(--accent); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer;">
+                    🔍 Rechercher avec ce profil
+                </button>
+            </div>
+            <p style="color: var(--text-gray); font-size: 13px; margin-top: 10px;">
+                💡 Sélectionnez un profil pour rechercher des vêtements adaptés à ses préférences et mensurations
+            </p>
+        </div>
+    </div>
+
+    <!-- CURRENT PROFILE EDITOR -->
+    <div class="profile-section">
+        <h3>✏️ Modifier le profil : <span id="currentProfileName" style="color: var(--accent);">Principal</span></h3>
+        
+        <div class="profile-grid">
+            <div class="profile-input-group">
+                <label>Nom du profil</label>
+                <input type="text" id="profileName" placeholder="Ex: Papa, Maman, Louis...">
+            </div>
+
+            <div class="profile-input-group">
+                <label>Genre</label>
+                <select id="profileGender">
+                    <option>Homme</option>
+                    <option>Femme</option>
+                    <option>Non-binaire</option>
+                    <option>Enfant (garçon)</option>
+                    <option>Enfant (fille)</option>
+                    <option>Autre</option>
+                </select>
+            </div>
+
+            <div class="profile-input-group">
+                <label>Âge</label>
+                <input type="number" id="profileAge" placeholder="Ex: 25">
+            </div>
+
+            <div class="profile-input-group">
+                <label>Taille habituelle</label>
+                <select id="profileSize">
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+            </div>
+
+            <div class="profile-input-group">
+                <label>Style préféré</label>
+                <select id="profileStyle">
+                    <option>Casual</option>
+                    <option>Sport</option>
+                    <option>Élégant</option>
+                    <option>Streetwear</option>
+                    <option>Vintage</option>
+                    <option>Bohème</option>
+                </select>
+            </div>
+
+            <div class="profile-input-group">
+                <label>Mensurations</label>
+                <input type="text" id="profileMeasurements" placeholder="Ex: 85-65-90">
+            </div>
+
+            <div class="profile-input-group">
+                <label>Budget moyen (€)</label>
+                <input type="number" id="profileBudget" placeholder="Ex: 50">
+            </div>
+
+            <div class="profile-input-group">
+                <label>Couleurs préférées</label>
+                <input type="text" id="profileColors" placeholder="Ex: Bleu, Vert">
+            </div>
+
+            <div class="profile-input-group">
+                <label>Matières préférées</label>
+                <input type="text" id="profileMaterials" placeholder="Ex: Coton bio, Lin">
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+            <button onclick="saveCurrentProfile()" class="save-btn">💾 Sauvegarder les modifications</button>
+            <button onclick="deleteCurrentProfile()" style="padding: 14px 40px; background: #dc2626; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer;">
+                🗑️ Supprimer ce profil
+            </button>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;">❤️ Mes Favoris</h3>
+            <button onclick="clearAllFavorites()" style="padding: 10px 20px; background: #dc2626; color: white; border: none; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                🗑️ Tout supprimer
+            </button>
+        </div>
+        <div class="favorites-grid" id="favoritesGrid">
+            <div class="favorite-item" data-favorite-id="1">
+                <button onclick="removeFavorite(1)" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 60px; margin-bottom: 10px;">👕</div>
+                <strong>T-shirt Bio</strong>
+                <div style="color: var(--accent); font-weight: 600; margin-top: 5px;">29.90€</div>
+            </div>
+
+            <div class="favorite-item" data-favorite-id="2" style="position: relative;">
+                <button onclick="removeFavorite(2)" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 60px; margin-bottom: 10px;">👖</div>
+                <strong>Jean Recyclé</strong>
+                <div style="color: var(--accent); font-weight: 600; margin-top: 5px;">45.00€</div>
+            </div>
+
+            <div class="favorite-item" data-favorite-id="3" style="position: relative;">
+                <button onclick="removeFavorite(3)" style="position: absolute; top: 10px; right: 10px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 60px; margin-bottom: 10px;">👗</div>
+                <strong>Robe Lin</strong>
+                <div style="color: var(--accent); font-weight: 600; margin-top: 5px;">55.00€</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;">🕒 Mon Historique</h3>
+            <button onclick="clearAllHistory()" style="padding: 10px 20px; background: #dc2626; color: white; border: none; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                🗑️ Effacer l'historique
+            </button>
+        </div>
+        <div class="history-grid" id="historyGrid">
+            <div class="history-item" data-history-id="1" style="position: relative;">
+                <button onclick="removeHistoryItem(1)" style="position: absolute; top: 5px; right: 5px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 50px; margin-bottom: 8px;">🧥</div>
+                <strong>Veste Coton</strong>
+                <div style="color: var(--text-gray); font-size: 12px; margin-top: 4px;">Vu le 28/01/2026</div>
+            </div>
+
+            <div class="history-item" data-history-id="2" style="position: relative;">
+                <button onclick="removeHistoryItem(2)" style="position: absolute; top: 5px; right: 5px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 50px; margin-bottom: 8px;">👟</div>
+                <strong>Baskets Recyclées</strong>
+                <div style="color: var(--text-gray); font-size: 12px; margin-top: 4px;">Vu le 27/01/2026</div>
+            </div>
+
+            <div class="history-item" data-history-id="3" style="position: relative;">
+                <button onclick="removeHistoryItem(3)" style="position: absolute; top: 5px; right: 5px; background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;">✕</button>
+                <div style="font-size: 50px; margin-bottom: 8px;">🧢</div>
+                <strong>Casquette Chanvre</strong>
+                <div style="color: var(--text-gray); font-size: 12px; margin-top: 4px;">Vu le 26/01/2026</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0;">🔔 Mes Notifications</h3>
+            <button onclick="clearAllNotifications()" style="padding: 10px 20px; background: #dc2626; color: white; border: none; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer;">
+                🗑️ Tout effacer
+            </button>
+        </div>
+        <ul class="notifications-list" id="notificationsList">
+            <li class="notification-item unread" data-notif-id="1">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <strong>Nouvelle réduction !</strong><br>
+                        Le T-shirt Bio que vous avez aimé est en promotion à 24.90€<br>
+                        <small style="color: var(--text-gray);">Il y a 2 heures</small>
+                    </div>
+                    <button onclick="removeNotification(1)" style="background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; margin-left: 10px;">✕</button>
+                </div>
+            </li>
+
+            <li class="notification-item unread" data-notif-id="2">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <strong>Produit en stock</strong><br>
+                        Le Jean Recyclé (taille M) est de nouveau disponible chez Mode Éthique<br>
+                        <small style="color: var(--text-gray);">Hier</small>
+                    </div>
+                    <button onclick="removeNotification(2)" style="background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; margin-left: 10px;">✕</button>
+                </div>
+            </li>
+
+            <li class="notification-item" data-notif-id="3">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <strong>Nouveau magasin partenaire</strong><br>
+                        "Atelier Vert" a rejoint AlgoWear et propose des vêtements bio à 3km<br>
+                        <small style="color: var(--text-gray);">Il y a 3 jours</small>
+                    </div>
+                    <button onclick="removeNotification(3)" style="background: rgba(220, 38, 38, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; margin-left: 10px;">✕</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<style>
+.favorite-item, .history-item {
+    position: relative;
+}
+</style>
+
+<!-- PAGE: CARTE -->
+<div id="map" class="page">
+    <div class="map-container">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 36px; color: var(--primary); margin-bottom: 20px;">
+            🗺️ Carte des Magasins Partenaires
+        </h2>
+        <div class="map-placeholder">
+            <div style="text-align: center;">
+                <div style="font-size: 80px; margin-bottom: 20px;">📍</div>
+                <strong style="font-size: 20px; color: var(--primary);">Carte interactive Google Maps</strong><br>
+                <span style="color: var(--text-gray);">Visualisez tous les magasins éco-responsables près de chez vous</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: MAGASIN (Tous les produits d'un magasin) -->
+<div id="storePage" class="page">
+    <button onclick="showPageDirect('catalog')" style="padding: 12px 25px; background: var(--text-gray); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; margin-bottom: 30px;">
+        ← Retour au catalogue
+    </button>
+
+    <div id="storePageHeader" style="background: linear-gradient(135deg, var(--primary-light), var(--primary)); color: white; padding: 40px; border-radius: 15px; margin-bottom: 30px;">
+        <!-- Store header will be inserted here -->
+    </div>
+
+    <div id="storeProductsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px;">
+        <!-- Store products will be inserted here -->
+    </div>
+</div>
+
+<!-- MODAL DETAIL PRODUIT -->
+<div id="productModal" class="modal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="close-modal" onclick="closeProductDetail()">×</button>
+        
+        <div class="modal-product-layout">
+            <div class="modal-product-image">
+                <span id="modalEmoji">👕</span>
+            </div>
+
+            <div class="modal-product-details">
+                <h2 id="modalName">T-shirt Bio Blanc</h2>
+                <div class="modal-product-price" id="modalPrice">29.90€</div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Magasin (PME)</div>
+                    <div class="detail-value" id="modalStore">La Boutique Locale</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Distance</div>
+                    <div class="detail-value" id="modalDistance">📍 2 km de chez vous</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Marque</div>
+                    <div class="detail-value" id="modalBrand">Marque Locale Bio</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Matière</div>
+                    <div class="detail-value" id="modalMaterial">Coton Bio certifié GOTS</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Tailles disponibles</div>
+                    <div class="detail-value" id="modalSizes">S, M, L, XL</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Stock</div>
+                    <div class="detail-value" id="modalStock">✅ Disponible en magasin</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Certification</div>
+                    <div class="detail-value" id="modalCert">GOTS, Oeko-Tex Standard 100</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Horaires du magasin</div>
+                    <div class="detail-value" id="modalHours">Lun-Sam: 10h-19h</div>
+                </div>
+
+                <div class="product-detail-item">
+                    <div class="detail-label">Contact</div>
+                    <div class="detail-value">
+                        <div id="modalPhone" style="margin-bottom: 5px;">📞 01 23 45 67 89</div>
+                        <div id="modalEmail">📧 contact@boutique.fr</div>
+                    </div>
+                </div>
+
+                <button onclick="visitStorePage()" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; border: none; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 16px; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    🏪 Voir tous les produits de ce magasin
+                </button>
+
+                <button onclick="addToComparison()" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 16px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    ⚖️ Ajouter au comparateur
+                </button>
+
+                <button onclick="tryOnProduct()" style="width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-light), var(--primary)); color: white; border: none; border-radius: 30px; font-weight: 700; cursor: pointer; font-size: 18px; margin-top: 15px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;">
+                    👔 Essayer virtuellement
+                </button>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                    <button onclick="reserveByPhone()" style="padding: 14px; background: var(--accent); color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; font-size: 15px;">
+                        📞 Réserver
+                    </button>
+                    <button id="websiteBtn" onclick="openStoreWebsite()" style="padding: 14px; background: #3b82f6; color: white; border: none; border-radius: 25px; font-weight: 600; cursor: pointer; font-size: 15px; display: none;">
+                        🌐 Site web
+                    </button>
+                </div>
+
+                <button class="map-btn" onclick="openGoogleMaps()">
+                    🗺️ Itinéraire Google Maps
+                </button>
+
+                <button onclick="closeProductDetail()" style="width: 100%; padding: 12px; background: var(--text-gray); color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; margin-top: 10px;">
+                    ✕ Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // NAVIGATION PAGES
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showFavorites() {
+        showPageDirect('profile');
+        setTimeout(() => {
+            document.querySelector('.profile-section:nth-child(2)').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    function showHistory() {
+        showPageDirect('profile');
+        setTimeout(() => {
+            document.querySelector('.profile-section:nth-child(3)').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    function showNotifications() {
+        showPageDirect('profile');
+        setTimeout(() => {
+            document.querySelector('.profile-section:nth-child(4)').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    function showPageDirect(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    // PREVIEW PHOTO
+    function previewPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('photoPreview').innerHTML = 
+                    `<img src="${e.target.result}" alt="Photo">
+                     <p style="margin-top: 15px; color: var(--text-gray);">Photo chargée ! Les vêtements s'afficheront sur cette image.</p>`;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // RECHERCHE
+    function searchProducts() {
+        alert('🔍 Recherche en cours...\n\nVos critères sont enregistrés !\nDirection le catalogue pour voir les résultats.');
+        showPageDirect('catalog');
+    }
+
+    // WARDROBE DATA
+    const wardrobe = {
+        summer: {
+            tops: [
+                { name: "T-shirt Bleu", color: "#60a5fa", store: "La Boutique", brand: "EcoMode", size: "M", price: "25€", material: "Coton bio" },
+                { name: "T-shirt Vert", color: "#4ade80", store: "Mode Verte", brand: "GreenWear", size: "L", price: "28€", material: "Lin" },
+                { name: "T-shirt Rose", color: "#f472b6", store: "Style Local", brand: "BioStyle", size: "S", price: "22€", material: "Chanvre" },
+            ],
+            bottoms: [
+                { name: "Short Bleu", color: "#3b82f6", store: "Atelier Vert", brand: "LocalWear", size: "M", price: "35€", material: "Coton recyclé" },
+                { name: "Short Kaki", color: "#84cc16", store: "Couture Bio", brand: "NaturMode", size: "L", price: "38€", material: "Lin bio" },
+            ]
+        },
+        winter: {
+            tops: [
+                { name: "Pull Bordeaux", color: "#991b1b", store: "Chaleur Locale", brand: "WarmStyle", size: "M", price: "55€", material: "Laine mérinos" },
+                { name: "Pull Gris", color: "#6b7280", store: "Tricot Bio", brand: "CozyWear", size: "L", price: "60€", material: "Laine recyclée" },
+            ],
+            bottoms: [
+                { name: "Pantalon Noir", color: "#1f2937", store: "Mode Hiver", brand: "UrbanBio", size: "M", price: "48€", material: "Coton épais" },
+                { name: "Pantalon Bleu", color: "#1e3a8a", store: "Style Chaud", brand: "ComfortWear", size: "L", price: "52€", material: "Denim bio" },
+            ]
+        }
+    };
+
+    let currentSeason = 'summer';
+    let currentTopIndex = 0;
+    let currentBottomIndex = 0;
+
+    function updateClothingDisplay() {
+        const season = wardrobe[currentSeason];
+        const top = season.tops[currentTopIndex];
+        const bottom = season.bottoms[currentBottomIndex];
+
+        // Update SVG colors
+        document.querySelectorAll('#topClothing path, #topClothing ellipse').forEach(el => {
+            el.setAttribute('fill', top.color);
+        });
+        document.querySelectorAll('#bottomClothing path').forEach(el => {
+            if (el.id === 'bottomBody') {
+                el.setAttribute('fill', bottom.color);
+            }
+        });
+
+        // Update sleeve length
+        if (currentSeason === 'summer') {
+            document.getElementById('leftSleeve').setAttribute('d', 'M 70 80 L 50 100 L 50 120 L 70 110 Z');
+            document.getElementById('rightSleeve').setAttribute('d', 'M 130 80 L 150 100 L 150 120 L 130 110 Z');
+        } else {
+            document.getElementById('leftSleeve').setAttribute('d', 'M 70 80 L 45 95 L 45 160 L 70 150 Z');
+            document.getElementById('rightSleeve').setAttribute('d', 'M 130 80 L 155 95 L 155 160 L 130 150 Z');
+        }
+
+        // Update bottom length
+        if (currentSeason === 'summer') {
+            document.getElementById('bottomBody').setAttribute('d', 'M 70 18 L 75 80 L 95 80 L 100 18 L 105 18 L 110 80 L 125 80 L 130 18 Z');
+        } else {
+            document.getElementById('bottomBody').setAttribute('d', 'M 70 18 L 72 150 L 92 150 L 100 18 L 108 18 L 108 150 L 128 150 L 130 18 Z');
+        }
+
+        // Update info panels
+        document.getElementById('top-store').textContent = top.store;
+        document.getElementById('top-brand').textContent = top.brand;
+        document.getElementById('top-size').textContent = top.size;
+        document.getElementById('top-name').textContent = top.name;
+        document.getElementById('top-price').textContent = top.price;
+        document.getElementById('top-color').textContent = top.color;
+        document.getElementById('top-material').textContent = top.material;
+
+        document.getElementById('bottom-store').textContent = bottom.store;
+        document.getElementById('bottom-brand').textContent = bottom.brand;
+        document.getElementById('bottom-size').textContent = bottom.size;
+        document.getElementById('bottom-name').textContent = bottom.name;
+        document.getElementById('bottom-price').textContent = bottom.price;
+        document.getElementById('bottom-color').textContent = bottom.color;
+        document.getElementById('bottom-material').textContent = bottom.material;
+    }
+
+    function changeClothing(type, direction) {
+        const season = wardrobe[currentSeason];
+        
+        if (type === 'top') {
+            currentTopIndex = (currentTopIndex + direction + season.tops.length) % season.tops.length;
+        } else {
+            currentBottomIndex = (currentBottomIndex + direction + season.bottoms.length) % season.bottoms.length;
+        }
+        
+        updateClothingDisplay();
+    }
+
+    function changeOutfit(direction) {
+        const season = wardrobe[currentSeason];
+        currentTopIndex = (currentTopIndex + direction + season.tops.length) % season.tops.length;
+        currentBottomIndex = (currentBottomIndex + direction + season.bottoms.length) % season.bottoms.length;
+        updateClothingDisplay();
+    }
+
+    function changeSeason(season) {
+        currentSeason = season;
+        currentTopIndex = 0;
+        currentBottomIndex = 0;
+        
+        document.querySelectorAll('.season-btn').forEach(btn => {
+            btn.classList.remove('active-season');
+        });
+        event.target.classList.add('active-season');
+        
+        updateClothingDisplay();
+    }
+
+    // PRODUCT DETAIL MODAL
+    const products = {
+        1: { emoji: "👕", name: "T-shirt Bio Blanc", price: "29.90€", store: "La Boutique Locale", distance: "2 km", brand: "EcoBio", material: "Coton Bio certifié GOTS", sizes: "S, M, L, XL", stock: "✅ Disponible", cert: "GOTS, Oeko-Tex", phone: "01 23 45 67 89", email: "contact@boutique-locale.fr", website: "https://boutique-locale.fr", hours: "Lun-Sam: 10h-19h", storeId: "boutique-locale" },
+        2: { emoji: "👖", name: "Jean Recyclé Bleu", price: "45.00€", store: "Mode Éthique", distance: "5 km", brand: "GreenDenim", material: "Denim recyclé 80%", sizes: "28, 30, 32, 34, 36", stock: "✅ Disponible", cert: "GRS (Global Recycled)", phone: "01 34 56 78 90", email: "info@mode-ethique.fr", website: null, hours: "Mar-Sam: 9h30-18h30", storeId: "mode-ethique" },
+        3: { emoji: "👗", name: "Robe Lin Naturel", price: "55.00€", store: "Atelier Vert", distance: "3 km", brand: "LinMode", material: "Lin français 100%", sizes: "36, 38, 40, 42", stock: "✅ Disponible", cert: "Masters of Linen", phone: "01 45 67 89 01", email: "contact@atelier-vert.com", website: "https://atelier-vert.com", hours: "Lun-Ven: 10h-19h, Sam: 10h-17h", storeId: "atelier-vert" },
+        4: { emoji: "🧥", name: "Veste Coton Bio", price: "89.90€", store: "Style Responsable", distance: "4 km", brand: "UrbanBio", material: "Coton Bio épais", sizes: "S, M, L", stock: "⚠️ 2 en stock", cert: "GOTS", phone: "01 56 78 90 12", email: "hello@style-responsable.fr", website: null, hours: "Lun-Sam: 11h-20h", storeId: "style-responsable" },
+        5: { emoji: "👟", name: "Baskets Recyclées", price: "65.00€", store: "Chaussures Vertes", distance: "6 km", brand: "EcoStep", material: "Plastique océan recyclé", sizes: "38-44", stock: "✅ Disponible", cert: "Fair Trade", phone: "01 67 89 01 23", email: "contact@chaussures-vertes.fr", website: "https://chaussures-vertes.fr", hours: "Mar-Sam: 10h-19h", storeId: "chaussures-vertes" },
+        6: { emoji: "🧢", name: "Casquette Chanvre", price: "19.90€", store: "Accessoires Bio", distance: "2 km", brand: "HempStyle", material: "Chanvre bio 100%", sizes: "Taille unique", stock: "✅ Disponible", cert: "Bio Europe", phone: "01 78 90 12 34", email: "info@accessoires-bio.fr", website: null, hours: "Lun-Sam: 9h-18h", storeId: "accessoires-bio" },
+        7: { emoji: "👔", name: "Chemise Lin", price: "42.00€", store: "Couture Locale", distance: "7 km", brand: "LinChic", material: "Lin européen", sizes: "S, M, L, XL", stock: "✅ Disponible", cert: "OEKO-TEX", phone: "01 89 01 23 45", email: "contact@couture-locale.fr", website: "https://couture-locale.fr", hours: "Mer-Sam: 10h-19h", storeId: "couture-locale" },
+        8: { emoji: "🩳", name: "Short Coton Éthique", price: "35.00€", store: "Artisan Textile", distance: "1 km", brand: "LocalWear", material: "Coton équitable", sizes: "S, M, L", stock: "✅ Disponible", cert: "Fair Trade, GOTS", phone: "01 90 12 34 56", email: "artisan@textile.fr", website: null, hours: "Lun-Ven: 14h-19h", storeId: "artisan-textile" }
+    };
+
+    let currentProductWebsite = null;
+    let currentStoreId = null;
+
+    function showProductDetail(productId) {
+        const product = products[productId];
+        
+        document.getElementById('modalEmoji').textContent = product.emoji;
+        document.getElementById('modalName').textContent = product.name;
+        document.getElementById('modalPrice').textContent = product.price;
+        document.getElementById('modalStore').textContent = product.store;
+        document.getElementById('modalDistance').textContent = `📍 ${product.distance} de chez vous`;
+        document.getElementById('modalBrand').textContent = product.brand;
+        document.getElementById('modalMaterial').textContent = product.material;
+        document.getElementById('modalSizes').textContent = product.sizes;
+        document.getElementById('modalStock').textContent = product.stock;
+        document.getElementById('modalCert').textContent = product.cert;
+        document.getElementById('modalHours').textContent = product.hours;
+        document.getElementById('modalPhone').textContent = `📞 ${product.phone}`;
+        document.getElementById('modalEmail').textContent = `📧 ${product.email}`;
+        
+        // Show/hide website button
+        currentProductWebsite = product.website;
+        currentStoreId = product.storeId;
+        const websiteBtn = document.getElementById('websiteBtn');
+        if (product.website) {
+            websiteBtn.style.display = 'block';
+        } else {
+            websiteBtn.style.display = 'none';
+        }
+        
+        document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeProductDetail() {
+        document.getElementById('productModal').classList.remove('active');
+        currentProductWebsite = null;
+        currentStoreId = null;
+    }
+
+    function reserveByPhone() {
+        const phone = document.getElementById('modalPhone').textContent.replace('📞 ', '');
+        showNotification(`📞 Appelez le ${phone} pour réserver ce produit !`);
+    }
+
+    function reserveByEmail() {
+        const email = document.getElementById('modalEmail').textContent.replace('📧 ', '');
+        showNotification(`📧 Envoyez un email à ${email} pour réserver !`);
+    }
+
+    function openStoreWebsite() {
+        if (currentProductWebsite) {
+            window.open(currentProductWebsite, '_blank');
+        }
+    }
+
+    function visitStorePage() {
+        if (currentStoreId) {
+            closeProductDetail();
+            showStorePage(currentStoreId);
+        }
+    }
+
+    // SHOW STORE PAGE WITH ALL PRODUCTS
+    function showStorePage(storeId) {
+        // Get all products from this store
+        const storeProducts = Object.entries(products).filter(([id, product]) => product.storeId === storeId);
+        
+        if (storeProducts.length === 0) {
+            showNotification('Aucun produit trouvé pour ce magasin', 'warning');
+            return;
+        }
+
+        const storeInfo = storeProducts[0][1]; // Get store info from first product
+
+        // Update header
+        document.getElementById('storePageHeader').innerHTML = `
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 15px;">
+                🏪 ${storeInfo.store}
+            </h1>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; font-size: 15px;">
+                <div>📍 ${storeInfo.distance} de chez vous</div>
+                <div>📞 ${storeInfo.phone}</div>
+                <div>📧 ${storeInfo.email}</div>
+                <div>🕒 ${storeInfo.hours}</div>
+            </div>
+            ${storeInfo.website ? `
+                <button onclick="window.open('${storeInfo.website}', '_blank')" style="margin-top: 20px; padding: 12px 25px; background: white; color: var(--primary); border: none; border-radius: 25px; font-weight: 700; cursor: pointer;">
+                    🌐 Visiter le site web
+                </button>
+            ` : ''}
+        `;
+
+        // Update products grid
+        const productsHTML = storeProducts.map(([id, product]) => {
+            const sizes = product.sizes.split(',').map(s => s.trim());
+            return `
+                <div class="product-card" onclick="showProductDetail(${id})" style="cursor: pointer;">
+                    <div class="product-image">
+                        ${product.photo ? `<img src="${product.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">` : product.emoji}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+                            ${sizes.map(size => `
+                                <span style="background: var(--bg-light); padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--primary);">
+                                    ${size}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <div style="margin-top: 10px; font-size: 14px; color: var(--text-gray);">
+                            ${product.stock}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('storeProductsGrid').innerHTML = productsHTML;
+
+        // Show store page
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById('storePage').classList.add('active');
+
+        showNotification(`📦 ${storeProducts.length} produit(s) disponible(s) chez ${storeInfo.store}`);
+    }
+
+    function reserveProduct() {
+        alert('✅ Réservation confirmée !\n\nVotre produit sera disponible en magasin pendant 48h.\n\nPaiement sur place uniquement pour soutenir le commerce local ! 🌱');
+        closeProductDetail();
+    }
+
+    function openGoogleMaps() {
+        const storeName = document.getElementById('modalStore').textContent;
+        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(storeName)}`;
+        window.open(mapsUrl, '_blank');
+    }
+
+    // PROFILE MANAGEMENT
+    let profiles = [
+        {
+            id: 1,
+            name: 'Principal',
+            gender: 'Homme',
+            age: 30,
+            size: 'M',
+            style: 'Casual',
+            measurements: '',
+            budget: 50,
+            colors: '',
+            materials: ''
+        }
+    ];
+    let currentProfileId = 1;
+
+    function loadProfiles() {
+        const saved = localStorage.getItem('algowear_profiles');
+        if (saved) {
+            profiles = JSON.parse(saved);
+        }
+        updateProfilesList();
+        updateProfileSelects();
+    }
+
+    function updateProfilesList() {
+        const container = document.getElementById('profilesList');
+        if (!container) return;
+
+        container.innerHTML = profiles.map(profile => `
+            <div onclick="selectProfile(${profile.id})" style="background: ${profile.id === currentProfileId ? 'linear-gradient(135deg, var(--primary-light), var(--primary))' : 'white'}; 
+                 color: ${profile.id === currentProfileId ? 'white' : 'var(--text-dark)'}; 
+                 padding: 20px; border-radius: 12px; cursor: pointer; 
+                 border: 2px solid var(--primary); transition: all 0.3s;
+                 box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 32px; text-align: center; margin-bottom: 10px;">
+                    ${profile.gender === 'Homme' || profile.gender === 'Enfant (garçon)' ? '👨' : 
+                      profile.gender === 'Femme' || profile.gender === 'Enfant (fille)' ? '👩' : '👤'}
+                </div>
+                <div style="font-weight: 700; font-size: 18px; text-align: center; margin-bottom: 8px;">${profile.name}</div>
+                <div style="font-size: 13px; text-align: center; opacity: 0.9;">
+                    ${profile.age} ans • ${profile.size} • ${profile.style}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateProfileSelects() {
+        const selects = [
+            document.getElementById('searchProfileSelect'),
+            document.getElementById('searchProfileSelectMain')
+        ];
+        
+        selects.forEach(select => {
+            if (select) {
+                select.innerHTML = '<option value="">Sans profil</option>' + 
+                    profiles.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            }
+        });
+    }
+
+    function selectProfile(id) {
+        currentProfileId = id;
+        const profile = profiles.find(p => p.id === id);
+        
+        document.getElementById('currentProfileName').textContent = profile.name;
+        document.getElementById('profileName').value = profile.name;
+        document.getElementById('profileGender').value = profile.gender;
+        document.getElementById('profileAge').value = profile.age;
+        document.getElementById('profileSize').value = profile.size;
+        document.getElementById('profileStyle').value = profile.style;
+        document.getElementById('profileMeasurements').value = profile.measurements || '';
+        document.getElementById('profileBudget').value = profile.budget || '';
+        document.getElementById('profileColors').value = profile.colors || '';
+        document.getElementById('profileMaterials').value = profile.materials || '';
+        
+        updateProfilesList();
+    }
+
+    function saveCurrentProfile() {
+        const profile = profiles.find(p => p.id === currentProfileId);
+        
+        profile.name = document.getElementById('profileName').value || 'Sans nom';
+        profile.gender = document.getElementById('profileGender').value;
+        profile.age = document.getElementById('profileAge').value;
+        profile.size = document.getElementById('profileSize').value;
+        profile.style = document.getElementById('profileStyle').value;
+        profile.measurements = document.getElementById('profileMeasurements').value;
+        profile.budget = document.getElementById('profileBudget').value;
+        profile.colors = document.getElementById('profileColors').value;
+        profile.materials = document.getElementById('profileMaterials').value;
+        
+        localStorage.setItem('algowear_profiles', JSON.stringify(profiles));
+        updateProfilesList();
+        updateProfileSelects();
+        
+        showNotification('✅ Profil sauvegardé avec succès !');
+    }
+
+    function showCreateProfileForm() {
+        document.getElementById('createProfileForm').style.display = 'block';
+        // Clear form
+        document.getElementById('newProfileName').value = '';
+        document.getElementById('newProfileGender').value = 'Homme';
+        document.getElementById('newProfileAge').value = '';
+        document.getElementById('newProfileSize').value = 'M';
+        document.getElementById('newProfileStyle').value = 'Casual';
+        document.getElementById('newProfileBudget').value = '';
+    }
+
+    function hideCreateProfileForm() {
+        document.getElementById('createProfileForm').style.display = 'none';
+    }
+
+    function saveNewProfile() {
+        const name = document.getElementById('newProfileName').value.trim();
+        
+        if (!name) {
+            showNotification('⚠️ Veuillez entrer un nom pour le profil', 'warning');
+            return;
+        }
+        
+        const newProfile = {
+            id: profiles.length > 0 ? Math.max(...profiles.map(p => p.id)) + 1 : 1,
+            name: name,
+            gender: document.getElementById('newProfileGender').value,
+            age: document.getElementById('newProfileAge').value || 25,
+            size: document.getElementById('newProfileSize').value,
+            style: document.getElementById('newProfileStyle').value,
+            measurements: '',
+            budget: document.getElementById('newProfileBudget').value || 50,
+            colors: '',
+            materials: ''
+        };
+        
+        profiles.push(newProfile);
+        localStorage.setItem('algowear_profiles', JSON.stringify(profiles));
+        
+        hideCreateProfileForm();
+        selectProfile(newProfile.id);
+        updateProfilesList();
+        updateProfileSelects();
+        
+        showNotification(`✅ Profil "${name}" créé avec succès !`);
+    }
+
+    function deleteCurrentProfile() {
+        if (profiles.length === 1) {
+            showNotification('❌ Vous ne pouvez pas supprimer le dernier profil !', 'error');
+            return;
+        }
+        
+        const profileName = profiles.find(p => p.id === currentProfileId).name;
+        
+        // Show confirmation directly in UI
+        if (confirm(`Êtes-vous sûr de vouloir supprimer le profil "${profileName}" ?`)) {
+            profiles = profiles.filter(p => p.id !== currentProfileId);
+            currentProfileId = profiles[0].id;
+            
+            localStorage.setItem('algowear_profiles', JSON.stringify(profiles));
+            selectProfile(currentProfileId);
+            updateProfilesList();
+            updateProfileSelects();
+            
+            showNotification('🗑️ Profil supprimé !');
+        }
+    }
+
+    // NOTIFICATION SYSTEM
+    function showNotification(message, type = 'success') {
+        const notif = document.createElement('div');
+        notif.style.cssText = `
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: ${type === 'error' ? '#dc2626' : type === 'warning' ? '#f59e0b' : '#10b981'};
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 10000;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+        `;
+        notif.textContent = message;
+        document.body.appendChild(notif);
+        
+        setTimeout(() => {
+            notif.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notif.remove(), 300);
+        }, 3000);
+    }
+
+    // FAVORITES MANAGEMENT
+    function removeFavorite(id) {
+        const item = document.querySelector(`[data-favorite-id="${id}"]`);
+        if (item) {
+            item.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => item.remove(), 300);
+        }
+    }
+
+    function clearAllFavorites() {
+        if (confirm('⚠️ Voulez-vous vraiment supprimer TOUS vos favoris ?')) {
+            const grid = document.getElementById('favoritesGrid');
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-gray);">Aucun favori pour le moment</div>';
+        }
+    }
+
+    // HISTORY MANAGEMENT
+    function removeHistoryItem(id) {
+        const item = document.querySelector(`[data-history-id="${id}"]`);
+        if (item) {
+            item.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => item.remove(), 300);
+        }
+    }
+
+    function clearAllHistory() {
+        if (confirm('⚠️ Voulez-vous vraiment effacer tout votre historique ?')) {
+            const grid = document.getElementById('historyGrid');
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-gray);">Aucun historique</div>';
+        }
+    }
+
+    // NOTIFICATIONS MANAGEMENT
+    function removeNotification(id) {
+        const item = document.querySelector(`[data-notif-id="${id}"]`);
+        if (item) {
+            item.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => item.remove(), 300);
+        }
+    }
+
+    function clearAllNotifications() {
+        if (confirm('⚠️ Voulez-vous vraiment effacer toutes vos notifications ?')) {
+            const list = document.getElementById('notificationsList');
+            list.innerHTML = '<li style="text-align: center; padding: 40px; color: var(--text-gray); list-style: none;">Aucune notification</li>';
+        }
+    }
+
+    // MODAL CLOSE ON BACKDROP CLICK
+    function closeModalOnBackdrop(event) {
+        if (event.target.id === 'productModal') {
+            closeProductDetail();
+        }
+    }
+
+    function searchByProfile() {
+        const selectElement = document.getElementById('searchProfileSelect');
+        const profileId = parseInt(selectElement.value);
+        
+        if (!profileId) {
+            showNotification('⚠️ Veuillez sélectionner un profil', 'warning');
+            return;
+        }
+        
+        applyProfileToSearchById(profileId);
+    }
+
+    function applyProfileToSearch() {
+        const selectElement = document.getElementById('searchProfileSelectMain');
+        const profileId = parseInt(selectElement.value);
+        
+        if (!profileId) {
+            showNotification('💡 Aucun profil sélectionné', 'warning');
+            return;
+        }
+        
+        applyProfileToSearchById(profileId);
+    }
+
+    // SEARCH FUNCTION
+    function searchProducts() {
+        showNotification('🔍 Recherche en cours... Résultats disponibles dans le catalogue !');
+        setTimeout(() => {
+            showPageDirect('catalog');
+        }, 1500);
+    }
+
+    function reserveProduct() {
+        showNotification('✅ Contactez directement le magasin pour réserver ce produit !');
+    }
+
+    function applyProfileToSearchById(profileId) {
+        const profile = profiles.find(p => p.id === profileId);
+        
+        showNotification(`✅ Recherche configurée pour le profil "${profile.name}"!`);
+        
+        showPageDirect('search');
+    }
+
+    // TOGGLE ACCESSORIES AND SHOES CATEGORIES
+    function toggleAccessoriesShoes() {
+        const type = document.getElementById('clothingTypeFilter').value;
+        const clothingSubtype = document.getElementById('clothingSubtype');
+        const accessoriesSubtype = document.getElementById('accessoriesSubtype');
+        const shoesSubtype = document.getElementById('shoesSubtype');
+
+        clothingSubtype.style.display = 'none';
+        accessoriesSubtype.style.display = 'none';
+        shoesSubtype.style.display = 'none';
+
+        if (type === 'clothing') {
+            clothingSubtype.style.display = 'block';
+        } else if (type === 'accessories') {
+            accessoriesSubtype.style.display = 'block';
+        } else if (type === 'shoes') {
+            shoesSubtype.style.display = 'block';
+        }
+    }
+
+    // TRY ON PRODUCT
+    function tryOnProduct() {
+        showNotification('👔 Redirection vers l\'essayage virtuel...');
+        setTimeout(() => {
+            closeProductDetail();
+            showPageDirect('wardrobe');
+        }, 1000);
+    }
+
+    // SORTING FUNCTIONALITY
+    function sortProducts(sortType) {
+        const grid = document.getElementById('productGrid');
+        const cards = Array.from(grid.querySelectorAll('.product-card'));
+        
+        cards.sort((a, b) => {
+            switch(sortType) {
+                case 'price-asc':
+                    return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                case 'price-desc':
+                    return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                case 'distance-asc':
+                    return parseFloat(a.dataset.distance) - parseFloat(b.dataset.distance);
+                case 'distance-desc':
+                    return parseFloat(b.dataset.distance) - parseFloat(a.dataset.distance);
+                case 'name-asc':
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                case 'name-desc':
+                    return b.dataset.name.localeCompare(a.dataset.name);
+                default:
+                    return 0;
+            }
+        });
+        
+        grid.innerHTML = '';
+        cards.forEach(card => grid.appendChild(card));
+    }
+
+    function toggleFilters() {
+        const filters = document.getElementById('catalogFilters');
+        filters.style.display = filters.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function toggleAdvancedFilters() {
+        const content = document.getElementById('advancedFiltersContent');
+        const icon = document.getElementById('advancedFiltersIcon');
+        
+        if (content.style.display === 'none') {
+            content.style.display = 'block';
+            icon.textContent = '▲';
+        } else {
+            content.style.display = 'none';
+            icon.textContent = '▼';
+        }
+    }
+
+    // LOAD PME PRODUCTS INTO CATALOG
+    function loadPMEProducts() {
+        const pmeProducts = localStorage.getItem('algowear_pme_products');
+        const pmeStore = localStorage.getItem('algowear_pme_store');
+        
+        if (pmeProducts && pmeStore) {
+            const productsData = JSON.parse(pmeProducts);
+            const storeData = JSON.parse(pmeStore);
+            
+            console.log('📦 Chargement des produits PME:', productsData.length, 'produit(s)');
+            
+            // Merge PME products with existing products
+            productsData.forEach(pmeProduct => {
+                const productId = 100 + pmeProduct.id; // Offset to avoid conflicts
+                
+                products[productId] = {
+                    emoji: getCategoryEmoji(pmeProduct.category),
+                    name: pmeProduct.name,
+                    price: `${pmeProduct.price.toFixed(2)}€`,
+                    store: storeData.name,
+                    distance: calculateDistance(storeData),
+                    brand: pmeProduct.brand || storeData.name,
+                    material: pmeProduct.material || 'Non spécifié',
+                    sizes: pmeProduct.sizes || 'Taille unique',
+                    stock: getStockLabel(pmeProduct.stock),
+                    cert: pmeProduct.cert || 'N/A',
+                    phone: storeData.phone,
+                    email: storeData.email,
+                    website: storeData.website,
+                    hours: storeData.hours || 'Voir avec le magasin',
+                    photo: pmeProduct.photo,
+                    storeId: storeData.name.toLowerCase().replace(/ /g, '-')
+                };
+            });
+            
+            // Add PME products to catalog grid immediately
+            renderPMEProductsInCatalog(productsData, storeData);
+            
+            showNotification(`✅ ${productsData.length} produit(s) de "${storeData.name}" chargé(s) !`);
+        } else {
+            console.log('ℹ️ Aucun produit PME trouvé dans le localStorage');
+        }
+    }
+
+    function getCategoryEmoji(category) {
+        const emojis = {
+            'haut': '👕',
+            'bas': '👖',
+            'robe': '👗',
+            'manteau': '🧥',
+            'ensemble': '👔'
+        };
+        return emojis[category] || '👔';
+    }
+
+    function calculateDistance(store) {
+        return `${Math.floor(Math.random() * 10) + 1} km`;
+    }
+
+    function getStockLabel(stock) {
+        const labels = {
+            'available': '✅ Disponible',
+            'low': '⚠️ Stock limité',
+            'out': '❌ Rupture de stock'
+        };
+        return labels[stock] || '✅ Disponible';
+    }
+
+    function renderPMEProductsInCatalog(productsData, storeData) {
+        const productGrid = document.getElementById('productGrid');
+        if (!productGrid) {
+            console.error('❌ Grille de produits non trouvée !');
+            return;
+        }
+        
+        productsData.forEach(pmeProduct => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.setAttribute('data-price', pmeProduct.price);
+            productCard.setAttribute('data-distance', Math.floor(Math.random() * 10) + 1);
+            productCard.setAttribute('data-name', pmeProduct.name);
+            productCard.onclick = () => showProductDetail(100 + pmeProduct.id);
+            
+            const photoHTML = pmeProduct.photo 
+                ? `<img src="${pmeProduct.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">` 
+                : `<span style="font-size: 80px;">${getCategoryEmoji(pmeProduct.category)}</span>`;
+            
+            productCard.innerHTML = `
+                <div class="product-image">
+                    ${photoHTML}
+                </div>
+                <div class="product-info">
+                    <div class="product-price">${pmeProduct.price.toFixed(2)}€</div>
+                    <div class="product-name">${pmeProduct.name}</div>
+                    <div class="product-store">${storeData.name}</div>
+                    <div class="product-distance">📍 ${calculateDistance(storeData)}</div>
+                </div>
+            `;
+            
+            productGrid.appendChild(productCard);
+            console.log('✅ Produit ajouté au catalogue:', pmeProduct.name);
+        });
+    }
+
+    // PHOTO OVERLAY FOR TRY-ON
+    let uploadedPhoto = null;
+
+    function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedPhoto = e.target.result;
+                
+                // Update preview in search page
+                const preview = document.getElementById('photoPreview');
+                if (preview) {
+                    preview.innerHTML = `
+                        <div style="position: relative; max-width: 300px; margin: 0 auto;">
+                            <img src="${e.target.result}" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                            <div style="margin-top: 15px; padding: 12px; background: linear-gradient(135deg, var(--primary-light), var(--primary)); color: white; border-radius: 8px; text-align: center; font-weight: 600;">
+                                ✅ Photo chargée ! Allez dans "Essayage" pour voir le résultat.
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Apply to wardrobe immediately
+                applyPhotoToWardrobe(e.target.result);
+                
+                showNotification('📸 Photo appliquée en arrière-plan de l\'essayage !');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function handleWardrobePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                applyPhotoToWardrobe(e.target.result);
+                showNotification('📸 Arrière-plan mis à jour !');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function applyPhotoToWardrobe(photoData) {
+        uploadedPhoto = photoData;
+        const wardrobeApp = document.getElementById('wardrobeApp');
+        if (wardrobeApp) {
+            wardrobeApp.style.backgroundImage = `url(${photoData})`;
+            wardrobeApp.style.backgroundSize = 'cover';
+            wardrobeApp.style.backgroundPosition = 'center';
+            wardrobeApp.style.backgroundRepeat = 'no-repeat';
+            console.log('✅ Photo appliquée en arrière-plan de l\'essayage');
+        }
+    }
+
+    function removeWardrobeBackground() {
+        uploadedPhoto = null;
+        const wardrobeApp = document.getElementById('wardrobeApp');
+        if (wardrobeApp) {
+            wardrobeApp.style.backgroundImage = 'none';
+        }
+        showNotification('🗑️ Arrière-plan retiré');
+    }
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+        loadProfiles();
+        loadPMEProducts();
+        
+        // Setup photo upload handlers
+        const photoInput = document.getElementById('photoUpload');
+        if (photoInput) {
+            photoInput.addEventListener('change', handlePhotoUpload);
+        }
+
+        const wardrobePhotoInput = document.getElementById('wardrobePhotoUpload');
+        if (wardrobePhotoInput) {
+            wardrobePhotoInput.addEventListener('change', handleWardrobePhotoUpload);
+        }
+
+        // Apply saved photo if exists
+        if (uploadedPhoto) {
+            applyPhotoToWardrobe(uploadedPhoto);
+        }
+    });
+
+    // REACT WARDROBE APP
+    </script>
+
+    <!-- React Libraries for Wardrobe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function WardrobeManager() {
+            const [selectedItems, setSelectedItems] = useState({
+                haut: 0,
+                bas: 0
+            });
+            
+            const [season, setSeason] = useState('ete');
+
+            const wardrobe = {
+                ete: {
+                    haut: [
+                        { id: 1, magasin: 'La Boutique Locale', marque: 'EcoMode', taille: 'M', nom: 'T-shirt Bleu', prix: '25€', couleur: 'Bleu ciel', matiere: 'Coton bio', color: '#60a5fa' },
+                        { id: 2, magasin: 'Mode Verte', marque: 'GreenWear', taille: 'L', nom: 'T-shirt Vert', prix: '28€', couleur: 'Vert', matiere: 'Lin', color: '#4ade80' },
+                        { id: 3, magasin: 'Style Local', marque: 'BioStyle', taille: 'S', nom: 'T-shirt Violet', prix: '22€', couleur: 'Violet', matiere: 'Chanvre', color: '#a78bfa' },
+                        { id: 4, magasin: 'Atelier Bio', marque: 'NaturMode', taille: 'M', nom: 'T-shirt Rose', prix: '26€', couleur: 'Rose', matiere: 'Coton recyclé', color: '#f472b6' },
+                        { id: 5, magasin: 'Couture Éthique', marque: 'EcoChic', taille: 'L', nom: 'T-shirt Jaune', prix: '24€', couleur: 'Jaune', matiere: 'Tencel', color: '#facc15' }
+                    ],
+                    bas: [
+                        { id: 1, magasin: 'Atelier Vert', marque: 'LocalWear', taille: 'M', nom: 'Short Bleu', prix: '35€', couleur: 'Bleu', matiere: 'Coton recyclé', color: '#60a5fa' },
+                        { id: 2, magasin: 'Couture Bio', marque: 'NaturMode', taille: 'L', nom: 'Short Kaki', prix: '38€', couleur: 'Vert kaki', matiere: 'Lin bio', color: '#4ade80' },
+                        { id: 3, magasin: 'Style Responsable', marque: 'EcoWear', taille: 'S', nom: 'Short Violet', prix: '32€', couleur: 'Violet', matiere: 'Chanvre', color: '#a78bfa' },
+                        { id: 4, magasin: 'Mode Locale', marque: 'BioMode', taille: 'M', nom: 'Short Rose', prix: '36€', couleur: 'Rose', matiere: 'Coton bio', color: '#f472b6' },
+                        { id: 5, magasin: 'Textile Vert', marque: 'GreenStyle', taille: 'L', nom: 'Short Beige', prix: '34€', couleur: 'Beige', matiere: 'Lin', color: '#facc15' }
+                    ]
+                },
+                hiver: {
+                    haut: [
+                        { id: 1, magasin: 'Chaleur Locale', marque: 'WarmStyle', taille: 'M', nom: 'Pull Bordeaux', prix: '55€', couleur: 'Bordeaux', matiere: 'Laine mérinos', color: '#dc2626' },
+                        { id: 2, magasin: 'Tricot Bio', marque: 'CozyWear', taille: 'L', nom: 'Pull Gris', prix: '60€', couleur: 'Gris', matiere: 'Laine recyclée', color: '#4b5563' },
+                        { id: 3, magasin: 'Atelier Chaud', marque: 'WinterBio', taille: 'M', nom: 'Pull Indigo', prix: '58€', couleur: 'Indigo', matiere: 'Coton épais', color: '#4f46e5' },
+                        { id: 4, magasin: 'Mode Hiver', marque: 'HotStyle', taille: 'L', nom: 'Pull Vert', prix: '62€', couleur: 'Vert forêt', matiere: 'Laine bio', color: '#059669' },
+                        { id: 5, magasin: 'Couture Chaude', marque: 'WarmBio', taille: 'M', nom: 'Pull Orange', prix: '56€', couleur: 'Orange', matiere: 'Alpaga', color: '#d97706' }
+                    ],
+                    bas: [
+                        { id: 1, magasin: 'Mode Hiver', marque: 'UrbanBio', taille: 'M', nom: 'Pantalon Noir', prix: '48€', couleur: 'Noir', matiere: 'Coton épais', color: '#334155' },
+                        { id: 2, magasin: 'Style Chaud', marque: 'ComfortWear', taille: 'L', nom: 'Pantalon Bleu', prix: '52€', couleur: 'Bleu marine', matiere: 'Denim bio', color: '#1e40af' },
+                        { id: 3, magasin: 'Atelier Textile', marque: 'WinterStyle', taille: 'M', nom: 'Pantalon Gris', prix: '50€', couleur: 'Gris anthracite', matiere: 'Laine mélangée', color: '#374151' },
+                        { id: 4, magasin: 'Mode Responsable', marque: 'EcoHot', taille: 'L', nom: 'Pantalon Charbon', prix: '54€', couleur: 'Gris charbon', matiere: 'Coton bio', color: '#525252' },
+                        { id: 5, magasin: 'Couture Bio', marque: 'NaturWarm', taille: 'M', nom: 'Pantalon Taupe', prix: '49€', couleur: 'Taupe', matiere: 'Lin épais', color: '#57534e' }
+                    ]
+                }
+            };
+
+            const navigate = (category, direction) => {
+                setSelectedItems(prev => {
+                    const max = wardrobe[season][category].length - 1;
+                    let newIndex = prev[category] + direction;
+                    if (newIndex < 0) newIndex = max;
+                    if (newIndex > max) newIndex = 0;
+                    return { ...prev, [category]: newIndex };
+                });
+            };
+
+            const changeOutfit = (direction) => {
+                setSelectedItems(prev => {
+                    const maxHaut = wardrobe[season].haut.length - 1;
+                    const maxBas = wardrobe[season].bas.length - 1;
+                    let newHaut = prev.haut + direction;
+                    let newBas = prev.bas + direction;
+                    
+                    if (newHaut < 0) newHaut = maxHaut;
+                    if (newHaut > maxHaut) newHaut = 0;
+                    if (newBas < 0) newBas = maxBas;
+                    if (newBas > maxBas) newBas = 0;
+                    
+                    return { haut: newHaut, bas: newBas };
+                });
+            };
+
+            const toggleSeason = () => {
+                setSeason(prev => prev === 'ete' ? 'hiver' : 'ete');
+            };
+
+            const ChevronLeft = () => (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            );
+
+            const ChevronRight = () => (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            );
+
+            const ChevronsLeft = () => (
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="11 17 6 12 11 7"></polyline>
+                    <polyline points="18 17 13 12 18 7"></polyline>
+                </svg>
+            );
+
+            const ChevronsRight = () => (
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="13 17 18 12 13 7"></polyline>
+                    <polyline points="6 17 11 12 6 7"></polyline>
+                </svg>
+            );
+
+            const Sun = () => (
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            );
+
+            const Snowflake = () => (
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <path d="M12 2L15.5 5.5M12 2L8.5 5.5"></path>
+                    <path d="M12 22L15.5 18.5M12 22L8.5 18.5"></path>
+                    <line x1="20" y1="8" x2="4" y2="16"></line>
+                    <path d="M20 8L17 11M20 8L17 5"></path>
+                    <path d="M4 16L7 13M4 16L7 19"></path>
+                    <line x1="20" y1="16" x2="4" y2="8"></line>
+                    <path d="M20 16L17 13M20 16L17 19"></path>
+                    <path d="M4 8L7 11M4 8L7 5"></path>
+                </svg>
+            );
+
+            const User = () => (
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            );
+
+            const CategoryPanel = ({ title, items, category, position }) => {
+                const currentItem = items[selectedItems[category]];
+                
+                return (
+                    <div className={`${position} bg-white rounded-lg shadow-xl p-4 md:p-6 w-56 md:w-72 border-3`} style={{borderWidth: '3px', borderColor: 'var(--primary)'}}>
+                        <h3 className="font-bold text-lg md:text-xl mb-3 md:mb-4 border-b-3 pb-2" style={{color: 'var(--primary)', borderBottomWidth: '3px', borderBottomColor: 'var(--accent)'}}>{title}</h3>
+                        <div className="space-y-2 md:space-y-3 text-sm md:text-base">
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Magasin:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.magasin}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Marque:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.marque}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Taille:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.taille}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Nom:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.nom}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Prix:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.prix}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Couleur:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.couleur}</span>
+                            </div>
+                            <div className="flex">
+                                <span className="font-semibold w-24 md:w-28" style={{color: 'var(--text-dark)'}}>Matière:</span>
+                                <span className="flex-1" style={{color: 'var(--text-gray)'}}>{currentItem.matiere}</span>
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+
+            const TShirt = ({ color, isWinter }) => {
+                if (isWinter) {
+                    return (
+                        <div className="relative">
+                            <svg width="140" height="160" viewBox="0 0 140 160" className="w-32 md:w-36">
+                                <path d="M 30 40 L 30 145 Q 30 155 40 155 L 100 155 Q 110 155 110 145 L 110 40" fill={color} stroke="#374151" strokeWidth="3" />
+                                <ellipse cx="70" cy="35" rx="15" ry="12" fill="#374151" />
+                                <ellipse cx="70" cy="35" rx="12" ry="9" fill={color} />
+                                <path d="M 30 40 Q 10 42 5 50 L 5 85 Q 5 92 10 95 Q 15 98 22 95 L 28 88 L 30 55" fill={color} stroke="#374151" strokeWidth="3" />
+                                <rect x="3" y="85" width="10" height="10" fill="#1f2937" rx="2"/>
+                                <path d="M 110 40 Q 130 42 135 50 L 135 85 Q 135 92 130 95 Q 125 98 118 95 L 112 88 L 110 55" fill={color} stroke="#374151" strokeWidth="3" />
+                                <rect x="127" y="85" width="10" height="10" fill="#1f2937" rx="2"/>
+                                <line x1="70" y1="45" x2="70" y2="150" stroke="#4b5563" strokeWidth="1" opacity="0.3" strokeDasharray="5,5"/>
+                            </svg>
+                        </div>
+                    );
+                }
+                
+                return (
+                    <div className="relative">
+                        <svg width="140" height="160" viewBox="0 0 140 160" className="w-32 md:w-36">
+                            <path d="M 30 40 L 30 145 Q 30 155 40 155 L 100 155 Q 110 155 110 145 L 110 40" fill={color} stroke="#374151" strokeWidth="3" />
+                            <ellipse cx="70" cy="35" rx="15" ry="12" fill="#374151" />
+                            <ellipse cx="70" cy="35" rx="12" ry="9" fill={color} />
+                            <path d="M 30 40 Q 15 45 10 60 Q 8 70 15 75 Q 20 78 28 70 L 30 55" fill={color} stroke="#374151" strokeWidth="3" />
+                            <path d="M 110 40 Q 125 45 130 60 Q 132 70 125 75 Q 120 78 112 70 L 110 55" fill={color} stroke="#374151" strokeWidth="3" />
+                            <line x1="70" y1="45" x2="70" y2="150" stroke="#4b5563" strokeWidth="1" opacity="0.3" strokeDasharray="5,5"/>
+                        </svg>
+                    </div>
+                );
+            };
+
+            const Pants = ({ color, isWinter }) => {
+                if (isWinter) {
+                    return (
+                        <div className="relative">
+                            <svg width="140" height="130" viewBox="0 0 140 130" className="w-32 md:w-36">
+                                <path d="M 40 10 L 35 110 Q 35 120 45 120 L 60 120 Q 65 120 65 115 L 70 10" fill={color} stroke="#374151" strokeWidth="3" />
+                                <path d="M 70 10 L 75 115 Q 75 120 80 120 L 95 120 Q 105 120 105 110 L 100 10" fill={color} stroke="#374151" strokeWidth="3" />
+                                <rect x="40" y="5" width="60" height="8" fill="#374151" />
+                                <rect x="50" y="5" width="3" height="12" fill="#1f2937" opacity="0.5"/>
+                                <rect x="87" y="5" width="3" height="12" fill="#1f2937" opacity="0.5"/>
+                                <line x1="70" y1="10" x2="70" y2="115" stroke="#4b5563" strokeWidth="1" opacity="0.3" strokeDasharray="3,3"/>
+                                <ellipse cx="50" cy="30" rx="8" ry="10" stroke="#4b5563" fill="none" strokeWidth="1" opacity="0.4"/>
+                                <ellipse cx="90" cy="30" rx="8" ry="10" stroke="#4b5563" fill="none" strokeWidth="1" opacity="0.4"/>
+                            </svg>
+                        </div>
+                    );
+                }
+                
+                return (
+                    <div className="relative">
+                        <svg width="140" height="100" viewBox="0 0 140 100" className="w-32 md:w-36">
+                            <path d="M 40 10 L 35 80 Q 35 90 45 90 L 60 90 Q 65 90 65 85 L 70 10" fill={color} stroke="#374151" strokeWidth="3" />
+                            <path d="M 70 10 L 75 85 Q 75 90 80 90 L 95 90 Q 105 90 105 80 L 100 10" fill={color} stroke="#374151" strokeWidth="3" />
+                            <rect x="40" y="5" width="60" height="8" fill="#374151" />
+                            <rect x="50" y="5" width="3" height="12" fill="#1f2937" opacity="0.5"/>
+                            <rect x="87" y="5" width="3" height="12" fill="#1f2937" opacity="0.5"/>
+                            <line x1="70" y1="10" x2="70" y2="85" stroke="#4b5563" strokeWidth="1" opacity="0.3" strokeDasharray="3,3"/>
+                        </svg>
+                    </div>
+                );
+            };
+
+            const AvatarTop = () => {
+                const currentColor = wardrobe[season].haut[selectedItems.haut].color;
+                return (
+                    <div className="flex flex-col items-center">
+                        <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 mb-2" style={{backgroundColor: '#fdd', borderColor: '#374151'}}></div>
+                        <TShirt color={currentColor} isWinter={season === 'hiver'} />
+                    </div>
+                );
+            };
+
+            const AvatarBottom = () => {
+                const currentColor = wardrobe[season].bas[selectedItems.bas].color;
+                return (
+                    <div className="flex flex-col items-center">
+                        <Pants color={currentColor} isWinter={season === 'hiver'} />
+                    </div>
+                );
+            };
+
+            return (
+                <div className="min-h-screen p-2 md:p-8" style={{background: 'linear-gradient(to bottom right, #f0f8e8, #e8f5e9)'}}>
+                    <div className="max-w-7xl mx-auto">
+                        <div className="bg-white rounded-xl md:rounded-2xl shadow-2xl p-4 md:p-8 border-2 md:border-4" style={{borderColor: 'var(--primary)'}}>
+                            
+                            <div className="flex flex-col md:flex-row justify-between items-center mb-4 md:mb-8 gap-3">
+                                <h1 className="text-2xl md:text-3xl font-bold" style={{fontFamily: "'Playfair Display', serif", color: 'var(--primary)'}}>Essayage Virtuel</h1>
+                                <div className="flex items-center gap-3 md:gap-4">
+                                    <button
+                                        onClick={toggleSeason}
+                                        className="hover:scale-110 text-white px-8 md:px-10 py-4 md:py-5 rounded-xl shadow-2xl transition transform flex items-center gap-3 text-lg md:text-xl font-bold border-4 border-white"
+                                        style={{background: season === 'ete' ? 'linear-gradient(to right, #f97316, #3b82f6)' : 'linear-gradient(to right, #3b82f6, #6366f1)'}}
+                                    >
+                                        {season === 'ete' ? (
+                                            <>
+                                                <Sun />
+                                                <span>ÉTÉ</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Snowflake />
+                                                <span>HIVER</span>
+                                            </>
+                                        )}
+                                    </button>
+                                    <div className="rounded-full p-2 md:p-3" style={{backgroundColor: '#e8f5e9'}}>
+                                        <User />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Desktop Layout */}
+                            <div className="hidden lg:block relative min-h-[650px]">
+                                <div className="flex items-center justify-center h-full">
+                                    
+                                    <div className="absolute left-0 -translate-x-1/4 top-[25%] -translate-y-1/2 z-10">
+                                        <CategoryPanel 
+                                            title="Haut" 
+                                            items={wardrobe[season].haut} 
+                                            category="haut"
+                                            position=""
+                                        />
+                                    </div>
+
+                                    <div className="flex flex-col items-center space-y-4">
+                                        
+                                        <div className="flex items-center space-x-3 md:space-x-4 mb-4">
+                                            <button
+                                                onClick={() => navigate('haut', -1)}
+                                                className="text-white p-2 md:p-3 rounded-lg shadow-lg transition hover:opacity-80"
+                                                style={{backgroundColor: 'var(--primary)'}}
+                                            >
+                                                <ChevronLeft />
+                                            </button>
+                                            <span className="text-xs md:text-sm font-semibold w-20 md:w-24 text-center" style={{color: 'var(--text-gray)'}}>
+                                                Diff. style
+                                            </span>
+                                            <button
+                                                onClick={() => navigate('haut', 1)}
+                                                className="text-white p-2 md:p-3 rounded-lg shadow-lg transition hover:opacity-80"
+                                                style={{backgroundColor: 'var(--primary)'}}
+                                            >
+                                                <ChevronRight />
+                                            </button>
+                                        </div>
+
+                                        <AvatarTop />
+
+                                        <div className="flex items-center space-x-4 md:space-x-6 my-6">
+                                            <button
+                                                onClick={() => changeOutfit(-1)}
+                                                className="text-white p-3 md:p-4 rounded-lg shadow-xl transition transform hover:scale-105"
+                                                style={{background: 'linear-gradient(to right, #ec4899, #8b5cf6)'}}
+                                            >
+                                                <ChevronsLeft />
+                                            </button>
+                                            <span className="text-sm md:text-base font-bold w-24 md:w-32 text-center" style={{color: 'var(--primary)'}}>
+                                                Changer<br/>de tenue
+                                            </span>
+                                            <button
+                                                onClick={() => changeOutfit(1)}
+                                                className="text-white p-3 md:p-4 rounded-lg shadow-xl transition transform hover:scale-105"
+                                                style={{background: 'linear-gradient(to right, #8b5cf6, #ec4899)'}}
+                                            >
+                                                <ChevronsRight />
+                                            </button>
+                                        </div>
+
+                                        <AvatarBottom />
+
+                                        <div className="flex items-center space-x-3 md:space-x-4 mt-4">
+                                            <button
+                                                onClick={() => navigate('bas', -1)}
+                                                className="text-white p-2 md:p-3 rounded-lg shadow-lg transition hover:opacity-80"
+                                                style={{backgroundColor: 'var(--primary)'}}
+                                            >
+                                                <ChevronLeft />
+                                            </button>
+                                            <span className="text-xs md:text-sm font-semibold w-20 md:w-24 text-center" style={{color: 'var(--text-gray)'}}>
+                                                Diff. bas
+                                            </span>
+                                            <button
+                                                onClick={() => navigate('bas', 1)}
+                                                className="text-white p-2 md:p-3 rounded-lg shadow-lg transition hover:opacity-80"
+                                                style={{backgroundColor: 'var(--primary)'}}
+                                            >
+                                                <ChevronRight />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div className="absolute right-0 translate-x-1/4 bottom-[25%] translate-y-1/2 z-10">
+                                        <CategoryPanel 
+                                            title="Bas" 
+                                            items={wardrobe[season].bas} 
+                                            category="bas"
+                                            position=""
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Mobile/Tablet Layout */}
+                            <div className="lg:hidden space-y-6">
+                                <div className="flex flex-col items-center space-y-4">
+                                    <div className="flex items-center space-x-3">
+                                        <button
+                                            onClick={() => navigate('haut', -1)}
+                                            className="text-white p-2 rounded-lg shadow-lg transition"
+                                            style={{backgroundColor: 'var(--primary)'}}
+                                        >
+                                            <ChevronLeft />
+                                        </button>
+                                        <span className="text-xs font-semibold w-20 text-center" style={{color: 'var(--text-gray)'}}>
+                                            Diff. style
+                                        </span>
+                                        <button
+                                            onClick={() => navigate('haut', 1)}
+                                            className="text-white p-2 rounded-lg shadow-lg transition"
+                                            style={{backgroundColor: 'var(--primary)'}}
+                                        >
+                                            <ChevronRight />
+                                        </button>
+                                    </div>
+
+                                    <AvatarTop />
+
+                                    <div className="flex items-center space-x-4">
+                                        <button
+                                            onClick={() => changeOutfit(-1)}
+                                            className="text-white p-3 rounded-lg shadow-xl transition"
+                                            style={{background: 'linear-gradient(to right, #ec4899, #8b5cf6)'}}
+                                        >
+                                            <ChevronsLeft />
+                                        </button>
+                                        <span className="text-sm font-bold text-center" style={{color: 'var(--primary)'}}>
+                                            Changer<br/>tenue
+                                        </span>
+                                        <button
+                                            onClick={() => changeOutfit(1)}
+                                            className="text-white p-3 rounded-lg shadow-xl transition"
+                                            style={{background: 'linear-gradient(to right, #8b5cf6, #ec4899)'}}
+                                        >
+                                            <ChevronsRight />
+                                        </button>
+                                    </div>
+
+                                    <AvatarBottom />
+
+                                    <div className="flex items-center space-x-3">
+                                        <button
+                                            onClick={() => navigate('bas', -1)}
+                                            className="text-white p-2 rounded-lg shadow-lg transition"
+                                            style={{backgroundColor: 'var(--primary)'}}
+                                        >
+                                            <ChevronLeft />
+                                        </button>
+                                        <span className="text-xs font-semibold w-20 text-center" style={{color: 'var(--text-gray)'}}>
+                                            Diff. bas
+                                        </span>
+                                        <button
+                                            onClick={() => navigate('bas', 1)}
+                                            className="text-white p-2 rounded-lg shadow-lg transition"
+                                            style={{backgroundColor: 'var(--primary)'}}
+                                        >
+                                            <ChevronRight />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-4">
+                                    <CategoryPanel 
+                                        title="Haut" 
+                                        items={wardrobe[season].haut} 
+                                        category="haut"
+                                        position="mx-auto"
+                                    />
+                                    <CategoryPanel 
+                                        title="Bas" 
+                                        items={wardrobe[season].bas} 
+                                        category="bas"
+                                        position="mx-auto"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="mt-6 md:mt-8 text-center text-xs md:text-sm px-2" style={{color: 'var(--text-gray)'}}>
+                                Utilisez les petites flèches pour changer haut ou bas séparément, les grandes flèches pour changer toute la tenue, et le bouton saison pour basculer été/hiver !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the wardrobe app when the page is shown
+        function initWardrobeApp() {
+            const container = document.getElementById('wardrobeApp');
+            if (container && document.getElementById('wardrobe').classList.contains('active')) {
+                ReactDOM.render(<WardrobeManager />, container);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', initWardrobeApp);
+
+        // Re-render when wardrobe page is shown
+        const originalShowPage = window.showPage;
+        window.showPage = function(pageId) {
+            originalShowPage(pageId);
+            if (pageId === 'wardrobe') {
+                setTimeout(initWardrobeApp, 100);
+            }
+        };
+    </script>
+
+</body>
+</html>

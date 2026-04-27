@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoWear PME - Interface de Gestion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght:400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2c;
+            --accent: #d4a574;
+            --bg-light: #faf8f5;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --border: #e0ddd8;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .store-name {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 5px;
+            padding: 10px 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 30px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-group label .required {
+            color: #dc2626;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: var(--bg-light);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        /* PHOTO UPLOAD */
+        .photo-upload {
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-light);
+        }
+
+        .photo-upload:hover {
+            background: white;
+            border-color: var(--primary-light);
+        }
+
+        .photo-upload img {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        /* PRODUCT TABLE */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .products-table th,
+        .products-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .products-table th {
+            background: var(--bg-light);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .products-table tr:hover {
+            background: var(--bg-light);
+        }
+
+        .product-image-thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* NOTIFICATIONS */
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-table {
+                font-size: 14px;
+            }
+
+            .products-table th,
+            .products-table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-content">
+        <div>
+            <div class="logo">🏪 AlgoWear PME</div>
+            <div class="store-name" id="storeName">Mon Magasin</div>
+        </div>
+        <button class="btn btn-secondary" onclick="exportData()">📥 Exporter mes données</button>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-content">
+        <button class="nav-btn active" onclick="showPage('dashboard')">📊 Tableau de bord</button>
+        <button class="nav-btn" onclick="showPage('store')">🏪 Mon Magasin</button>
+        <button class="nav-btn" onclick="showPage('addProduct')">➕ Ajouter un produit</button>
+        <button class="nav-btn" onclick="showPage('products')">📦 Mes Produits</button>
+        <button class="nav-btn" onclick="showPage('help')">❓ Aide</button>
+    </div>
+</nav>
+
+<!-- PAGE: DASHBOARD -->
+<div id="dashboard" class="page active">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Produits en ligne</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="inStock">0</div>
+            <div class="stat-label">En stock</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="outOfStock">0</div>
+            <div class="stat-label">Rupture de stock</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Bienvenue sur AlgoWear PME !</h2>
+        <p style="margin-bottom: 20px; line-height: 1.8; color: var(--text-gray);">
+            Cette interface vous permet de gérer facilement vos produits sur la plateforme AlgoWear.
+            Vos produits seront visibles par des milliers de clients locaux qui recherchent des vêtements éco-responsables.
+        </p>
+
+        <div style="background: linear-gradient(135deg, #f0f8e8, #e8f5e9); padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary);">
+            <strong style="color: var(--primary); display: block; margin-bottom: 10px;">🚀 Pour commencer :</strong>
+            <ol style="margin-left: 20px; color: var(--text-dark);">
+                <li>Complétez les informations de votre magasin</li>
+                <li>Ajoutez vos premiers produits</li>
+                <li>Gérez votre stock facilement</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: STORE INFO -->
+<div id="store" class="page">
+    <div class="card">
+        <h2 class="card-title">Informations du Magasin</h2>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nom du magasin <span class="required">*</span></label>
+                <input type="text" id="storeNameInput" placeholder="Ex: La Boutique Locale">
+            </div>
+
+            <div class="form-group">
+                <label>Type d'entreprise <span class="required">*</span></label>
+                <select id="storeType">
+                    <option value="artisan">Artisan</option>
+                    <option value="tpe">TPE (Très Petite Entreprise)</option>
+                    <option value="pme">PME (Petite/Moyenne Entreprise)</option>
+                    <option value="coop">Coopérative</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Adresse <span class="required">*</span></label>
+                <input type="text" id="storeAddress" placeholder="15 rue de la Mode">
+            </div>
+
+            <div class="form-group">
+                <label>Code postal <span class="required">*</span></label>
+                <input type="text" id="storePostal" placeholder="75001">
+            </div>
+
+            <div class="form-group">
+                <label>Ville <span class="required">*</span></label>
+                <input type="text" id="storeCity" placeholder="Paris">
+            </div>
+
+            <div class="form-group">
+                <label>Téléphone <span class="required">*</span></label>
+                <input type="tel" id="storePhone" placeholder="01 23 45 67 89">
+            </div>
+
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="storeEmail" placeholder="contact@monmagasin.fr">
+            </div>
+
+            <div class="form-group">
+                <label>Horaires d'ouverture</label>
+                <input type="text" id="storeHours" placeholder="Lun-Sam: 10h-19h">
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: var(--bg-light); border-radius: 12px;">
+            <h3 style="margin-bottom: 15px; color: var(--primary);">Site Web (optionnel)</h3>
+            <p style="color: var(--text-gray); margin-bottom: 15px; font-size: 14px;">
+                Si vous avez un site web, indiquez l'URL ci-dessous. Sinon, laissez vide.
+            </p>
+
+            <div class="form-group">
+                <label>Avez-vous un site web ?</label>
+                <select id="hasWebsite" onchange="toggleWebsiteInput()">
+                    <option value="no">Non, je n'ai pas de site web</option>
+                    <option value="yes">Oui, j'ai un site web</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="websiteUrlGroup" style="display: none; margin-top: 15px;">
+                <label>URL de votre site web</label>
+                <input type="url" id="storeWebsite" placeholder="https://www.monsite.fr">
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+            <button class="btn btn-primary" onclick="saveStoreInfo()">💾 Sauvegarder</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: ADD PRODUCT -->
+<div id="addProduct" class="page">
+    <div class="card">
+        <h2 class="card-title">Ajouter un Produit</h2>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nom du produit <span class="required">*</span></label>
+                <input type="text" id="productName" placeholder="Ex: T-shirt Bio">
+            </div>
+
+            <div class="form-group">
+                <label>Prix (€) <span class="required">*</span></label>
+                <input type="number" step="0.01" id="productPrice" placeholder="29.90">
+            </div>
+
+            <div class="form-group">
+                <label>Catégorie <span class="required">*</span></label>
+                <select id="productCategory">
+                    <option value="haut">Haut (T-shirt, Pull, Chemise...)</option>
+                    <option value="bas">Bas (Pantalon, Jean, Short...)</option>
+                    <option value="robe">Robe</option>
+                    <option value="manteau">Manteau/Veste</option>
+                    <option value="ensemble">Ensemble</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tailles disponibles</label>
+                <input type="text" id="productSizes" placeholder="Ex: S, M, L, XL (séparez par des virgules)">
+                <small style="color: var(--text-gray); font-size: 12px; display: block; margin-top: 5px;">
+                    💡 Chaque taille sera affichée séparément dans le catalogue client
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Couleurs disponibles</label>
+                <input type="text" id="productColors" placeholder="Ex: Bleu, Blanc, Noir">
+            </div>
+
+            <div class="form-group">
+                <label>Matière</label>
+                <input type="text" id="productMaterial" placeholder="Ex: Coton Bio">
+            </div>
+
+            <div class="form-group">
+                <label>Marque</label>
+                <input type="text" id="productBrand" placeholder="Votre marque">
+            </div>
+
+            <div class="form-group">
+                <label>Stock <span class="required">*</span></label>
+                <select id="productStock">
+                    <option value="available">✅ Disponible</option>
+                    <option value="low">⚠️ Stock limité</option>
+                    <option value="out">❌ Rupture de stock</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Quantité en stock</label>
+                <input type="number" id="productQuantity" placeholder="10">
+            </div>
+
+            <div class="form-group">
+                <label>Certifications</label>
+                <input type="text" id="productCert" placeholder="Ex: GOTS, Oeko-Tex">
+            </div>
+
+            <div class="form-group">
+                <label>Code-barre (optionnel)</label>
+                <input type="text" id="productBarcode" placeholder="Scanner ou saisir">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+            <label>Description</label>
+            <textarea id="productDescription" placeholder="Décrivez votre produit..."></textarea>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <label style="font-weight: 600; margin-bottom: 10px; display: block;">Photo du produit <span class="required">*</span></label>
+            <div class="photo-upload" onclick="document.getElementById('productPhotoInput').click()">
+                <input type="file" id="productPhotoInput" style="display: none;" accept="image/*" onchange="previewProductPhoto(event)">
+                <div id="photoPreview">
+                    <div style="font-size: 60px;">📸</div>
+                    <p style="margin-top: 10px; color: var(--text-gray);">Cliquez pour ajouter une photo</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+            <button class="btn btn-primary" onclick="saveProduct()">✅ Ajouter le produit</button>
+            <button class="btn btn-secondary" onclick="resetProductForm()">🔄 Réinitialiser</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: PRODUCTS LIST -->
+<div id="products" class="page">
+    <div class="card">
+        <h2 class="card-title">Mes Produits</h2>
+
+        <div id="productsTableContainer">
+            <p style="text-align: center; color: var(--text-gray); padding: 40px;">
+                Aucun produit pour le moment. Commencez par ajouter votre premier produit !
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: HELP -->
+<div id="help" class="page">
+    <div class="card">
+        <h2 class="card-title">Aide & Questions Fréquentes</h2>
+
+        <div style="space-y: 20px;">
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">❓ Comment ajouter un produit ?</h3>
+                <p style="color: var(--text-dark);">
+                    1. Allez dans "Ajouter un produit"<br>
+                    2. Remplissez les informations obligatoires (*)<br>
+                    3. Ajoutez une photo<br>
+                    4. Cliquez sur "Ajouter le produit"
+                </p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">❓ Je n'ai pas de site web, que faire ?</h3>
+                <p style="color: var(--text-dark);">
+                    Pas de problème ! Sélectionnez "Non, je n'ai pas de site web" dans les informations du magasin.
+                    Les clients pourront vous contacter directement par téléphone ou email.
+                </p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">❓ Comment scanner un code-barre ?</h3>
+                <p style="color: var(--text-dark);">
+                    Le code-barre est optionnel. Si vous en avez un, vous pouvez le saisir manuellement.
+                    Pour scanner, utilisez une application de scan de code-barre sur votre smartphone.
+                </p>
+            </div>
+
+            <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">❓ Mes données sont-elles sauvegardées ?</h3>
+                <p style="color: var(--text-dark);">
+                    Oui ! Toutes vos données sont sauvegardées automatiquement dans votre navigateur.
+                    Vous pouvez aussi exporter vos données en cliquant sur "Exporter mes données" en haut de page.
+                </p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f0f8e8, #e8f5e9); padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">💬 Besoin d'aide ?</h3>
+                <p style="color: var(--text-dark);">
+                    Contactez-nous à : <strong>support@algowear.fr</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DATA STORAGE
+    let storeInfo = {
+        name: 'Mon Magasin',
+        type: 'artisan',
+        address: '',
+        postal: '',
+        city: '',
+        phone: '',
+        email: '',
+        hours: '',
+        website: null
+    };
+
+    let products = [];
+
+    // LOAD DATA
+    function loadData() {
+        const savedStore = localStorage.getItem('algowear_pme_store');
+        const savedProducts = localStorage.getItem('algowear_pme_products');
+
+        if (savedStore) {
+            storeInfo = JSON.parse(savedStore);
+            loadStoreInfo();
+        }
+
+        if (savedProducts) {
+            products = JSON.parse(savedProducts);
+            updateDashboard();
+            renderProductsTable();
+        }
+    }
+
+    function loadStoreInfo() {
+        document.getElementById('storeName').textContent = storeInfo.name;
+        document.getElementById('storeNameInput').value = storeInfo.name;
+        document.getElementById('storeType').value = storeInfo.type;
+        document.getElementById('storeAddress').value = storeInfo.address;
+        document.getElementById('storePostal').value = storeInfo.postal;
+        document.getElementById('storeCity').value = storeInfo.city;
+        document.getElementById('storePhone').value = storeInfo.phone;
+        document.getElementById('storeEmail').value = storeInfo.email;
+        document.getElementById('storeHours').value = storeInfo.hours;
+
+        if (storeInfo.website) {
+            document.getElementById('hasWebsite').value = 'yes';
+            document.getElementById('storeWebsite').value = storeInfo.website;
+            toggleWebsiteInput();
+        }
+    }
+
+    // SAVE STORE INFO
+    function saveStoreInfo() {
+        storeInfo.name = document.getElementById('storeNameInput').value;
+        storeInfo.type = document.getElementById('storeType').value;
+        storeInfo.address = document.getElementById('storeAddress').value;
+        storeInfo.postal = document.getElementById('storePostal').value;
+        storeInfo.city = document.getElementById('storeCity').value;
+        storeInfo.phone = document.getElementById('storePhone').value;
+        storeInfo.email = document.getElementById('storeEmail').value;
+        storeInfo.hours = document.getElementById('storeHours').value;
+
+        const hasWebsite = document.getElementById('hasWebsite').value;
+        storeInfo.website = hasWebsite === 'yes' ? document.getElementById('storeWebsite').value : null;
+
+        localStorage.setItem('algowear_pme_store', JSON.stringify(storeInfo));
+        document.getElementById('storeName').textContent = storeInfo.name;
+
+        showNotification('✅ Informations du magasin sauvegardées !');
+    }
+
+    function toggleWebsiteInput() {
+        const hasWebsite = document.getElementById('hasWebsite').value;
+        const websiteGroup = document.getElementById('websiteUrlGroup');
+        websiteGroup.style.display = hasWebsite === 'yes' ? 'block' : 'none';
+    }
+
+    // PRODUCT PHOTO PREVIEW
+    let currentProductPhoto = null;
+
+    function previewProductPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentProductPhoto = e.target.result;
+                document.getElementById('photoPreview').innerHTML = 
+                    `<img src="${e.target.result}" alt="Photo">
+                     <p style="margin-top: 10px; color: var(--text-gray);">Cliquez pour changer la photo</p>`;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // SAVE PRODUCT
+    function saveProduct() {
+        const name = document.getElementById('productName').value;
+        const price = document.getElementById('productPrice').value;
+        const category = document.getElementById('productCategory').value;
+
+        if (!name || !price || !currentProductPhoto) {
+            showNotification('⚠️ Veuillez remplir les champs obligatoires et ajouter une photo', 'warning');
+            return;
+        }
+
+        const product = {
+            id: Date.now(),
+            name: name,
+            price: parseFloat(price),
+            category: category,
+            sizes: document.getElementById('productSizes').value,
+            colors: document.getElementById('productColors').value,
+            material: document.getElementById('productMaterial').value,
+            brand: document.getElementById('productBrand').value,
+            stock: document.getElementById('productStock').value,
+            quantity: document.getElementById('productQuantity').value || 0,
+            cert: document.getElementById('productCert').value,
+            barcode: document.getElementById('productBarcode').value,
+            description: document.getElementById('productDescription').value,
+            photo: currentProductPhoto,
+            dateAdded: new Date().toLocaleDateString('fr-FR')
+        };
+
+        products.push(product);
+        localStorage.setItem('algowear_pme_products', JSON.stringify(products));
+
+        showNotification('✅ Produit ajouté avec succès !');
+        resetProductForm();
+        updateDashboard();
+        renderProductsTable();
+    }
+
+    function resetProductForm() {
+        document.getElementById('productName').value = '';
+        document.getElementById('productPrice').value = '';
+        document.getElementById('productSizes').value = '';
+        document.getElementById('productColors').value = '';
+        document.getElementById('productMaterial').value = '';
+        document.getElementById('productBrand').value = '';
+        document.getElementById('productQuantity').value = '';
+        document.getElementById('productCert').value = '';
+        document.getElementById('productBarcode').value = '';
+        document.getElementById('productDescription').value = '';
+        document.getElementById('photoPreview').innerHTML = 
+            `<div style="font-size: 60px;">📸</div>
+             <p style="margin-top: 10px; color: var(--text-gray);">Cliquez pour ajouter une photo</p>`;
+        currentProductPhoto = null;
+    }
+
+    // UPDATE DASHBOARD
+    function updateDashboard() {
+        const total = products.length;
+        const inStock = products.filter(p => p.stock === 'available').length;
+        const outOfStock = products.filter(p => p.stock === 'out').length;
+
+        document.getElementById('totalProducts').textContent = total;
+        document.getElementById('inStock').textContent = inStock;
+        document.getElementById('outOfStock').textContent = outOfStock;
+    }
+
+    // RENDER PRODUCTS TABLE
+    function renderProductsTable() {
+        const container = document.getElementById('productsTableContainer');
+
+        if (products.length === 0) {
+            container.innerHTML = '<p style="text-align: center; color: var(--text-gray); padding: 40px;">Aucun produit pour le moment. Commencez par ajouter votre premier produit !</p>';
+            return;
+        }
+
+        const stockLabels = {
+            'available': '<span class="badge badge-success">En stock</span>',
+            'low': '<span class="badge badge-warning">Stock limité</span>',
+            'out': '<span class="badge badge-danger">Rupture</span>'
+        };
+
+        container.innerHTML = `
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Catégorie</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${products.map(product => `
+                        <tr>
+                            <td><img src="${product.photo}" class="product-image-thumb"></td>
+                            <td><strong>${product.name}</strong></td>
+                            <td>${product.price.toFixed(2)}€</td>
+                            <td>${product.category}</td>
+                            <td>${stockLabels[product.stock]}</td>
+                            <td>
+                                <button class="btn btn-danger" onclick="deleteProduct(${product.id})" style="padding: 8px 15px; font-size: 13px;">
+                                    🗑️ Supprimer
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+    // DELETE PRODUCT
+    function deleteProduct(id) {
+        if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('algowear_pme_products', JSON.stringify(products));
+            updateDashboard();
+            renderProductsTable();
+            showNotification('🗑️ Produit supprimé');
+        }
+    }
+
+    // EXPORT DATA
+    function exportData() {
+        const data = {
+            store: storeInfo,
+            products: products,
+            exportDate: new Date().toISOString()
+        };
+
+        const dataStr = JSON.stringify(data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `algowear-export-${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+
+        showNotification('📥 Données exportées avec succès !');
+    }
+
+    // NAVIGATION
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+    }
+
+    // NOTIFICATION SYSTEM
+    function showNotification(message, type = 'success') {
+        const notif = document.createElement('div');
+        notif.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${type === 'warning' ? '#f59e0b' : '#10b981'};
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 10000;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+        `;
+        notif.textContent = message;
+        document.body.appendChild(notif);
+
+        setTimeout(() => {
+            notif.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notif.remove(), 300);
+        }, 3000);
+    }
+
+    // INIT
+    window.addEventListener('load', () => {
+        loadData();
+    });
+</script>
+
+</body>
+</html>
